@@ -41,7 +41,7 @@
 <p class="stand">A recurring analytical request took a four-person team about three days to pull by hand. I interviewed 10 of the people who relied on it, then built an internal tool to replace the manual pull.</p>
 <p class="result"><b>4 people, 3 days</b><span>is what the request used to take. People now run it themselves, with no manual pull unless the request is a special one.</span></p>
 <h2>What I decided, and why</h2>
-<ol class="why"><li><div><b>I kept the model away from the arithmetic.</b> Azure OpenAI plans the query. Plain Python computes every figure over a 25 to 30 million row backend, and the model&rsquo;s output is schema validated first.</div></li><li><div><b>I made the tool stop when two systems disagree.</b> More than 50 reconciliation checks run across Excel, Power BI and Python. On a mismatch the run halts and reports it. The checks caught nine.</div></li><li><div><b>I chased a discrepancy that kept recurring.</b> It traced to the order in which figures were rounded. I wrote the calculation standard the team adopted.</div></li></ol>
+<ol class="why"><li><div><b>I started with the users and their business questions.</b> I interviewed 10 of the people who relied on the request before I built a path to the answers. The use case defined how the tool could be useful, and the logic was built on that.</div></li><li><div><b>I kept the model away from the arithmetic.</b> Azure OpenAI plans the query. Plain Python computes every figure over a 25 to 30 million row backend, and the model&rsquo;s output is schema validated first.</div></li><li><div><b>I made the tool stop when two systems disagree.</b> More than 50 reconciliation checks run across Excel, Power BI and Python. On a mismatch the run halts and reports it. The checks caught nine.</div></li><li><div><b>I chased a discrepancy that kept recurring.</b> It traced to the order in which figures were rounded. I wrote the calculation standard the team adopted.</div></li></ol>
 <h2>Where it is now</h2><p class="limit">About 50 people use it directly. The team still uses it, and it is being scaled to cover all 200 markets.</p>
 </div>
 <footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>4</span></footer>
@@ -107,7 +107,7 @@
 <p class="result"><b>300</b><span>people used it before I closed the project in August 2026</span></p>
 <h2>What I decided, and why</h2>
 <ol class="why"><li><div><b>I put every AI call through one wrapper.</b> Six study features use the Claude API, and the wrapper records usage for each request.</div></li><li><div><b>I capped what one user could cost.</b> Each user has a ceiling on AI spend.</div></li><li><div><b>I tested the database contract.</b> One of the 1,055 automated tests fails if the schema drifts from what the code expects.</div></li><li><div><b>I exported to the calendars students already use.</b> Google Calendar, Apple Calendar, Outlook and .ics files.</div></li></ol>
-
+<h2>Why I closed it</h2><p class="limit">With the new AI updates there was little reason left for anyone to buy it. As a student, I would not have paid for it myself.</p>
 </div>
 <footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>10</span></footer>
 </section>

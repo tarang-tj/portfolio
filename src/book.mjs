@@ -135,6 +135,7 @@ export const spreads = {
   'coca-cola': {
     ask: 'A recurring analytical request took a four-person team about three days to pull by hand. I interviewed 10 of the people who relied on it, then built an internal tool to replace the manual pull.',
     decisions: [
+      ['I started with the users and their business questions.', 'I interviewed 10 of the people who relied on the request before I built a path to the answers. The use case defined how the tool could be useful, and the logic was built on that.'],
       ['I kept the model away from the arithmetic.', 'Azure OpenAI plans the query. Plain Python computes every figure over a 25 to 30 million row backend, and the model&rsquo;s output is schema validated first.'],
       ['I made the tool stop when two systems disagree.', 'More than 50 reconciliation checks run across Excel, Power BI and Python. On a mismatch the run halts and reports it. The checks caught nine.'],
       ['I chased a discrepancy that kept recurring.', 'It traced to the order in which figures were rounded. I wrote the calculation standard the team adopted.'],
@@ -194,6 +195,7 @@ export const spreads = {
       ['I exported to the calendars students already use.', 'Google Calendar, Apple Calendar, Outlook and .ics files.'],
     ],
     result: ['300', 'people used it before I closed the project in August 2026'],
+    limit: ['Why I closed it', 'With the new AI updates there was little reason left for anyone to buy it. As a student, I would not have paid for it myself.'],
     figures: [['People who used it', '300'], ['Automated tests', '1,055'], ['AI features on the Claude API', '6'], ['Ran', 'March to August 2026']],
   },
 };
