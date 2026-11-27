@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TJ Jammalamadaka | Data project book</title>
+<meta name="description" content="Data project book: 5 projects, each with what I decided, why, and the proof.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap">
+<link rel="stylesheet" href="book.css">
+</head>
+<body style="--hue:var(--blue)" data-pages="13">
+<section class="page cover">
+<div class="pad">
+<p class="meta"><span>Project book</span><span>Data</span></p>
+<h1>Tarang (TJ) Jammalamadaka</h1>
+<p class="stand">SQL and Python analysis that ends in a decision someone can act on, with every figure traceable to its source.</p>
+<p class="stand">Management Information Systems, University of Washington Bothell. I graduate in June 2027 and I am looking for a full-time Data Analyst role.</p>
+<p class="src">tarangjammalamadaka9@gmail.com<br><a href="https://tarangj.com/portfolio/#data" target="_blank" rel="noopener noreferrer">tarangj.com</a><br><a href="https://linkedin.com/in/tarang-tj/" target="_blank" rel="noopener noreferrer">linkedin.com/in/tarang-tj</a></p>
+</div>
+<footer class="pf"><span>Data project book</span><span>1</span></footer>
+</section>
+<section class="page slot">
+<div class="pad"><p class="meta"><span>Resume</span><span>Data</span></p><p class="stand">This page is replaced by the Data resume when the PDF is built.</p></div>
+<footer class="pf"><span>Data project book</span><span>2</span></footer>
+</section>
+<section class="page contents">
+<div class="pad">
+<p class="meta"><span>Contents</span><span>Data</span></p>
+<h1>5 projects, two pages each</h1>
+<p class="stand">The left page is why I did the work and what I decided along the way. The right page is the evidence: a picture of the work where I am allowed to show it, the figures, and where to check them.</p>
+<ol class="toc"><li><div><b>Replacing a manual data pull</b><span>The Coca-Cola Company, summer 2026</span></div><i>4</i></li><li><div><b>Cutting support tickets</b><span>Quadcore Innovations, 2025 to 2026</span></div><i>6</i></li><li><div><b>Defense Finance Model on Databricks</b><span>Independent research, 2026</span></div><i>8</i></li><li><div><b>Who really gets aerospace contract dollars</b><span>Independent research, 2026</span></div><i>10</i></li><li><div><b>Forecasting weather prediction markets</b><span>Independent research, 2026</span></div><i>12</i></li></ol>
+</div>
+<footer class="pf"><span>Data project book</span><span>3</span></footer>
+</section>
+<section class="page left">
+<div class="pad">
+<p class="meta"><span>AI MarTech Intern, Ignite Program, The Coca-Cola Company, summer 2026</span><span>Azure OpenAI, Python, Power BI, Excel</span></p>
+<h1>Replacing a manual data pull</h1>
+<p class="stand">A recurring analytical request took a four-person team about three days to pull by hand. I interviewed 10 of the people who relied on it, then built an internal tool to replace the manual pull.</p>
+<p class="result"><b>~50</b><span>people used the tool I built</span></p>
+<h2>What I decided, and why</h2>
+<ol class="why"><li><div><b>I kept the model away from the arithmetic.</b> Azure OpenAI plans the query. Plain Python computes every figure over a 25 to 30 million row backend, and the model&rsquo;s output is schema validated first.</div></li><li><div><b>I made the tool stop when two systems disagree.</b> More than 50 reconciliation checks run across Excel, Power BI and Python. On a mismatch the run halts and reports it. The checks caught nine.</div></li><li><div><b>I chased a discrepancy that kept recurring.</b> It traced to the order in which figures were rounded. I wrote the calculation standard the team adopted.</div></li></ol>
+
+</div>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>4</span></footer>
+</section>
+<section class="page right">
+<div class="pad top"><figure class="vis"><div class="win "><div class="win-bar"><i></i><i></i><i></i><span>run log  (illustration)</span></div><div class="win-body"><pre class="log">
+<b>$</b> run brand-review
+  plan query, schema-checked   <em>ok</em>
+  compute 25 to 30M rows       <em>ok</em>
+  reconcile Excel, BI, Python  <em>ok</em>
+  reconcile one figure       <strong>HALT</strong>
+  <strong>&gt;</strong> two systems disagree
+  <strong>&gt;</strong> run stopped, mismatch reported
+<b>$</b> _</pre></div></div></figure><table class="figs"><tbody><tr><th scope="row">Manual pull it replaced</th><td>4 people, ~3 days</td></tr><tr><th scope="row">Direct users</th><td>~50</td></tr><tr><th scope="row">Rows in the backend</th><td>25 to 30M</td></tr><tr><th scope="row">Reconciliation checks</th><td>50+</td></tr><tr><th scope="row">Mismatches caught</th><td>9</td></tr><tr><th scope="row">Employees reached by its output</th><td>500+</td></tr></tbody></table>
+<p class="note">The tool, its code and its data are internal to the company, so the window above is an illustration of how a run behaves, not a screenshot.</p>
+
+</div>
+<footer class="pf"><span>Data project book</span><span>5</span></footer>
+</section>
+<section class="page left">
+<div class="pad">
+<p class="meta"><span>Operations Improvement Analyst, Quadcore Innovations, 2025 to 2026</span><span>SQL, Power BI, Tableau, Process mapping</span></p>
+<h1>Cutting support tickets</h1>
+<p class="stand">Quadcore runs a fintech payments platform, and I was its Operations Improvement Analyst from October 2025 to May 2026. I started by mapping the platform with the people who operate it.</p>
+<p class="result"><b>100 to 40</b><span>support tickets after the fixes I proposed</span></p>
+<h2>What I decided, and why</h2>
+<ol class="why"><li><div><b>I traced the tickets to their source.</b> About 70% of support tickets came from a single crash path.</div></li><li><div><b>I took the fixes to the product lead.</b> They were accepted. Tickets fell from about 100 to 40, and resolution time went from 2 to 4 days to 24 hours.</div></li><li><div><b>I replaced a manual weekly reporting cycle.</b> It became automated SQL and Power BI feeds behind four Tableau dashboards.</div></li></ol>
+
+</div>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>6</span></footer>
+</section>
+<section class="page right">
+<div class="pad top"><figure class="vis"><div class="win "><div class="win-bar"><i></i><i></i><i></i><span>support tickets, before and after</span></div><div class="win-body"><svg class="chart" viewBox="0 0 400 76" role="img" aria-label="Support tickets fell from about 100 to 40"><text class="t" x="0" y="23">Before the fixes</text><rect class="bar alt" x="120" y="11" data-value="100" data-max="100" data-shown="~100" height="16" width="220"/><text class="v" x="348" y="23">~100</text><text class="t" x="0" y="57">After the fixes</text><rect class="bar" x="120" y="45" data-value="40" data-max="100" data-shown="40" height="16" width="88"/><text class="v" x="216" y="57">40</text></svg><p class="cap">Resolution time: 2 to 4 days before, 24 hours after.</p></div></div></figure><table class="figs"><tbody><tr><th scope="row">Tickets traced to one crash path</th><td>~70%</td></tr><tr><th scope="row">Support tickets, before and after</th><td>about 100 to 40</td></tr><tr><th scope="row">Resolution time, before and after</th><td>2 to 4 days to 24 hours</td></tr><tr><th scope="row">Monthly active users</th><td>400 to 550</td></tr></tbody></table>
+<p class="note">Figures are from my engagement records. The chart is drawn from them; the real dashboards are the company’s.</p>
+
+</div>
+<footer class="pf"><span>Data project book</span><span>7</span></footer>
+</section>
+<section class="page left">
+<div class="pad">
+<p class="meta"><span>Independent research, 2026</span><span>Databricks, SQL, Python, Excel</span></p>
+<h1>Defense Finance Model on Databricks</h1>
+<p class="stand">Every January, Lockheed Martin, Northrop Grumman, RTX and L3Harris publish a plan for the year. They update it three times and then report what happened. I wanted to know where the plan goes when it is missed, so I rebuilt seven years of plan, forecast and actual from their SEC filings.</p>
+<p class="result"><b>98%+</b><span>of each large profit miss was covered by program charges the company had already disclosed. There were four such misses in 10 company-years.</span></p>
+<h2>What I decided, and why</h2>
+<ol class="why"><li><div><b>I kept the sentence behind every number I copied by hand.</b> Guidance and program charges are written in prose, so someone has to copy them. Each row carries the sentence it came from, and the build fails if that sentence is not in the filing word for word.</div></li><li><div><b>I ran the same SQL in two places.</b> The pipeline runs on Databricks and on DuckDB on my laptop, and the two sets of tables are compared row by row.</div></li><li><div><b>I tied the segments back to the company total first.</b> Segment sales less eliminations match consolidated sales within 1% for 39 company-years.</div></li><li><div><b>I put the results in Excel as well.</b> The same numbers feed an Excel planning workbook, a memo and a dashboard, and the workbook&rsquo;s formulas are tested outside Excel.</div></li></ol>
+<h2>What I have not done</h2><p class="limit">I mapped the model to OneStream, Deltek Costpoint and Dynamics 365 from vendor documentation. I have not operated those systems.</p>
+</div>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>8</span></footer>
+</section>
+<section class="page right">
+<figure class="bleed"><img src="img/plan-pipeline.jpg" alt="The Lakeflow pipeline for this project in a Databricks workspace"><figcaption>The pipeline in Databricks</figcaption></figure><div class="pad"><div class="pair"><figure class="inset"><img src="img/plan-dashboard.jpg" alt="The Databricks dashboard built on the pipeline output"><figcaption>The dashboard built on its output</figcaption></figure><table class="figs"><tbody><tr><th scope="row">Company-years with a dollar profit plan</th><td>10</td></tr><tr><th scope="row">Missed plan by more than $300M</th><td>4</td></tr><tr><th scope="row">Share of each miss covered by named program charges</th><td>98% or more</td></tr><tr><th scope="row">Company-years where sales beat the January midpoint</th><td>61%</td></tr></tbody></table></div>
+
+<p class="src">Findings: <a href="https://tarangj.com/where-the-plan-went/" target="_blank" rel="noopener noreferrer">tarangj.com/where-the-plan-went</a><br>Code: <a href="https://github.com/tarang-tj/where-the-plan-went" target="_blank" rel="noopener noreferrer">github.com/tarang-tj/where-the-plan-went</a></p>
+</div>
+<footer class="pf"><span>Data project book</span><span>9</span></footer>
+</section>
+<section class="page left">
+<div class="pad">
+<p class="meta"><span>Independent research, 2026</span><span>Python, DuckDB, SQL, USAspending API</span></p>
+<h1>Who really gets aerospace contract dollars</h1>
+<p class="stand">Who really gets paid to build U.S. military and NASA aerospace? Contract records list a parent company&rsquo;s units one at a time, so the biggest suppliers look smaller than they are. I pulled every transaction for five fiscal years and rolled the records up to parent companies.</p>
+<p class="result"><b>82%</b><span>of DoD aerospace dollars go to five parent companies. Read the supplier records one by one and the top five appear to hold 45%.</span></p>
+<h2>What I decided, and why</h2>
+<ol class="why"><li><div><b>I built my own parent-company map.</b> USAspending records the parent as of each action, so Aerojet Rocketdyne only moves under L3Harris in FY2024. I applied today&rsquo;s owner to every year, and each subsidiary row cites a 10-K exhibit, a company announcement or the NSF list of federally funded research centers.</div></li><li><div><b>I reconciled to the cent before analyzing anything.</b> 874,769 transactions match the totals USAspending publishes, as of the October 26, 2026 pull.</div></li><li><div><b>I kept open-ended contracts in.</b> Contracts that agencies order against over time are 23.9% of NASA dollars. Leaving them out undercounts, and nothing warns you.</div></li><li><div><b>I picked the definition that gave the smaller number.</b> Defining DoD aerospace by product code gives a higher top-five share than defining it by industry code, so I used the industry code.</div></li></ol>
+<h2>What it does not measure</h2><p class="limit">The concentration figure describes one buyer&rsquo;s spending. It is a different thing from market share.</p>
+</div>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>10</span></footer>
+</section>
+<section class="page right">
+<figure class="bleed"><img src="img/aero-rollup.png" alt="Chart: top five supplier share of obligations. DoD 45% as reported and 82% rolled up to parent. NASA 37% and 44%."><figcaption>Top five supplier share, as reported and rolled up to parent</figcaption></figure><div class="pad"><div class="pair"><figure class="inset"><img src="img/aero-not-competed.png" alt="Chart: share of aerospace dollars that were not competed"><figcaption>Dollars that were not competed</figcaption></figure><table class="figs"><tbody><tr><th scope="row">DoD aerospace spend, FY2021 to FY2025</th><td>$499.4B</td></tr><tr><th scope="row">Lockheed Martin, as listed, then rolled up</th><td>21%, then 43%</td></tr><tr><th scope="row">Top five DoD suppliers, as listed</th><td>45%</td></tr><tr><th scope="row">Top five DoD suppliers, rolled up to parents</th><td>82%</td></tr><tr><th scope="row">DoD dollars not competed</th><td>87%</td></tr></tbody></table></div>
+
+<p class="src">Live findings: <a href="https://tarangj.com/aero-supplier-spend/" target="_blank" rel="noopener noreferrer">tarangj.com/aero-supplier-spend</a><br>Code: <a href="https://github.com/tarang-tj/aero-supplier-spend" target="_blank" rel="noopener noreferrer">github.com/tarang-tj/aero-supplier-spend</a></p>
+</div>
+<footer class="pf"><span>Data project book</span><span>11</span></footer>
+</section>
+<section class="page left">
+<div class="pad">
+<p class="meta"><span>Sole author, Independent research, 2026</span><span>Python, pandas, Calibration</span></p>
+<h1>Forecasting weather prediction markets</h1>
+<p class="stand">Kalshi runs markets on day-ahead temperatures. I built a forecasting model for 7 U.S. cities to see whether it could beat the market&rsquo;s prices.</p>
+<p class="result"><b>0.2114</b><span>is the market&rsquo;s error score on the contested markets, against 0.3047 for my model. Lower is better, so I did not trade.</span></p>
+<h2>What I decided, and why</h2>
+<ol class="why"><li><div><b>I did not take my first result at face value.</b> The first paper backtest returned 7.7%. I scored calibration with the Brier score before treating that as evidence the model works.</div></li><li><div><b>I scored it where the market was unsure.</b> On the 1,216 contested markets out of 4,433 settled, the market scores 0.2114 and my model 0.3047. Lower is better, so the market wins.</div></li><li><div><b>I have a rule for when real money goes in.</b> It has not been met, so none has been traded. The paper return is -3.37% on 212 picks.</div></li></ol>
+
+</div>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>12</span></footer>
+</section>
+<section class="page right">
+<div class="pad top"><figure class="vis"><div class="win "><div class="win-bar"><i></i><i></i><i></i><span>kalshi-weather-engine / scoreboard</span></div><div class="win-body"><p class="nb"><span>In [12]:</span> brier(contested)</p><svg class="chart" viewBox="0 0 400 76" role="img" aria-label="Brier score on 1,216 contested markets: market 0.2114, my model 0.3047"><text class="t" x="0" y="23">Market</text><rect class="bar" x="120" y="11" data-value="0.2114" data-max="0.35" data-shown="0.2114" height="16" width="133"/><text class="v" x="261" y="23">0.2114</text><text class="t" x="0" y="57">My model</text><rect class="bar alt" x="120" y="45" data-value="0.3047" data-max="0.35" data-shown="0.3047" height="16" width="192"/><text class="v" x="320" y="57">0.3047</text></svg><p class="cap">Lower is better. n = 1,216 contested of 4,433 settled markets.</p></div></div></figure><table class="figs"><tbody><tr><th scope="row">Settled markets scored</th><td>4,433</td></tr><tr><th scope="row">Contested markets</th><td>1,216</td></tr><tr><th scope="row">Brier, market</th><td>0.2114</td></tr><tr><th scope="row">Brier, my model</th><td>0.3047</td></tr><tr><th scope="row">Paper return</th><td>-3.37% on 212 picks</td></tr></tbody></table>
+<p class="note">Lower Brier is better. Full write-up and code are public.</p>
+<p class="src">Full write-up: <a href="https://github.com/tarang-tj/kalshi-weather-engine-report" target="_blank" rel="noopener noreferrer">github.com/tarang-tj/kalshi-weather-engine-report</a></p>
+</div>
+<footer class="pf"><span>Data project book</span><span>13</span></footer>
+</section>
+<script>addEventListener('load', async () => { await document.fonts.ready; const bad = [];
+if (![...document.fonts].some((f) => f.family.includes('Schibsted') && f.status === 'loaded')) bad.push('font');
+document.querySelectorAll('.page').forEach((pg, i) => { const box = pg.getBoundingClientRect(), top = pg.querySelector('.pf').getBoundingClientRect().top;
+const tall = [...pg.children].some((el) => !el.classList.contains('pf') && el.getBoundingClientRect().bottom > top - 6);
+const wide = [...pg.querySelectorAll('*')].some((el) => !el.closest('.bleed') && !el.classList.contains('pad') && (el.getBoundingClientRect().right > box.right - 70 || (el instanceof HTMLElement && el.clientWidth && el.scrollWidth > el.clientWidth + 1)));
+const blank = [...pg.querySelectorAll('img')].some((im) => !im.naturalWidth);
+if (tall || wide || blank) bad.push(i + 1); });
+document.body.dataset.overflow = bad.length ? bad.join(' ') : 'none'; });</script>
+</body>
+</html>

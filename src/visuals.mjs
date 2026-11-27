@@ -1,9 +1,9 @@
 // Each case is shown inside the kind of window the work was done in.
 // Bars are drawn at value / max * PLOT px; scripts/check-site.mjs re-derives every width.
 const PLOT = 220;
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-export { esc };
+export { esc, bars };
 
 export function frame(title, body, cls = '') {
   return `<div class="win ${cls}"><div class="win-bar"><i></i><i></i><i></i><span>${esc(title)}</span></div><div class="win-body">${body}</div></div>`;

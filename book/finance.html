@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TJ Jammalamadaka | Finance project book</title>
+<meta name="description" content="Finance project book: 4 projects, each with what I decided, why, and the proof.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap">
+<link rel="stylesheet" href="book.css">
+</head>
+<body style="--hue:var(--green)" data-pages="11">
+<section class="page cover">
+<div class="pad">
+<p class="meta"><span>Project book</span><span>Finance</span></p>
+<h1>Tarang (TJ) Jammalamadaka</h1>
+<p class="stand">P&amp;L and variance work, budget review, and controls testing. I check a number against its source before anyone acts on it.</p>
+<p class="stand">Management Information Systems, University of Washington Bothell. I graduate in June 2027 and I am looking for a full-time Financial Analyst role.</p>
+<p class="src">tarangjammalamadaka9@gmail.com<br><a href="https://tarangj.com/portfolio/#finance" target="_blank" rel="noopener noreferrer">tarangj.com</a><br><a href="https://linkedin.com/in/tarang-tj/" target="_blank" rel="noopener noreferrer">linkedin.com/in/tarang-tj</a></p>
+</div>
+<footer class="pf"><span>Finance project book</span><span>1</span></footer>
+</section>
+<section class="page slot">
+<div class="pad"><p class="meta"><span>Resume</span><span>Finance</span></p><p class="stand">This page is replaced by the Finance resume when the PDF is built.</p></div>
+<footer class="pf"><span>Finance project book</span><span>2</span></footer>
+</section>
+<section class="page contents">
+<div class="pad">
+<p class="meta"><span>Contents</span><span>Finance</span></p>
+<h1>4 projects, two pages each</h1>
+<p class="stand">The left page is why I did the work and what I decided along the way. The right page is the evidence: a picture of the work where I am allowed to show it, the figures, and where to check them.</p>
+<ol class="toc"><li><div><b>Reviewing a $200K+ student budget</b><span>UW Bothell Club Council, 2026 to 2027</span></div><i>4</i></li><li><div><b>Defense Finance Model on Databricks</b><span>Independent research, 2026</span></div><i>6</i></li><li><div><b>Who really gets aerospace contract dollars</b><span>Independent research, 2026</span></div><i>8</i></li><li><div><b>Three-way match audit of a real ERP log</b><span>Independent research, 2026</span></div><i>10</i></li></ol>
+</div>
+<footer class="pf"><span>Finance project book</span><span>3</span></footer>
+</section>
+<section class="page left">
+<div class="pad">
+<p class="meta"><span>UW Bothell Club Council, 2026 to 2027</span><span>Budget review, Excel, Funding policy</span></p>
+<h1>Reviewing a $200K+ student budget</h1>
+<p class="stand">UW Bothell&rsquo;s Club Council allocates more than $200,000 a year across 95+ student organizations. As Treasurer I review each club&rsquo;s purchase request before it goes to the board for a vote.</p>
+<p class="result"><b>nearly 20%</b><span>of funds allocated so far needed a correction I made before approval</span></p>
+<h2>What I decided, and why</h2>
+<ol class="why"><li><div><b>I check every line against its source document.</b> Each request is compared with its vendor quote, invoice or shopping cart for price, discount, tax and fee errors. Across about 60 requests, my corrections cover nearly 20% of the funds allocated so far this year.</div></li><li><div><b>I present the requests to the board myself.</b> In October 2026 I presented seven requests totalling $6,711. The board approved all seven, two of them at amounts I had corrected.</div></li><li><div><b>I built the check into the template.</b> The club budget template now carries an Excel check block that flags cap, total and lead-time problems, and a Python validator runs on each submission.</div></li></ol>
+
+</div>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>4</span></footer>
+</section>
+<section class="page right">
+<div class="pad top"><ul class="big"><li><b>about 60</b><span>purchase requests reviewed so far this year</span></li><li><b>7 of 7</b><span>requests approved by the board in October 2026, $6,711 in total</span></li><li><b>$200K+</b><span>allocated a year across 95+ organizations</span></li></ul>
+
+
+</div>
+<footer class="pf"><span>Finance project book</span><span>5</span></footer>
+</section>
+<section class="page left">
+<div class="pad">
+<p class="meta"><span>Independent research, 2026</span><span>Databricks, SQL, Python, Excel</span></p>
+<h1>Defense Finance Model on Databricks</h1>
+<p class="stand">Every January, Lockheed Martin, Northrop Grumman, RTX and L3Harris publish a plan for the year. They update it three times and then report what happened. I wanted to know where the plan goes when it is missed, so I rebuilt seven years of plan, forecast and actual from their SEC filings.</p>
+<p class="result"><b>98%+</b><span>of each large profit miss was covered by program charges the company had already disclosed. There were four such misses in 10 company-years.</span></p>
+<h2>What I decided, and why</h2>
+<ol class="why"><li><div><b>I kept the sentence behind every number I copied by hand.</b> Guidance and program charges are written in prose, so someone has to copy them. Each row carries the sentence it came from, and the build fails if that sentence is not in the filing word for word.</div></li><li><div><b>I ran the same SQL in two places.</b> The pipeline runs on Databricks and on DuckDB on my laptop, and the two sets of tables are compared row by row.</div></li><li><div><b>I tied the segments back to the company total first.</b> Segment sales less eliminations match consolidated sales within 1% for 39 company-years.</div></li><li><div><b>I put the results in Excel as well.</b> The same numbers feed an Excel planning workbook, a memo and a dashboard, and the workbook&rsquo;s formulas are tested outside Excel.</div></li></ol>
+<h2>What I have not done</h2><p class="limit">I mapped the model to OneStream, Deltek Costpoint and Dynamics 365 from vendor documentation. I have not operated those systems.</p>
+</div>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>6</span></footer>
+</section>
+<section class="page right">
+<figure class="bleed"><img src="img/plan-pipeline.jpg" alt="The Lakeflow pipeline for this project in a Databricks workspace"><figcaption>The pipeline in Databricks</figcaption></figure><div class="pad"><div class="pair"><figure class="inset"><img src="img/plan-dashboard.jpg" alt="The Databricks dashboard built on the pipeline output"><figcaption>The dashboard built on its output</figcaption></figure><table class="figs"><tbody><tr><th scope="row">Company-years with a dollar profit plan</th><td>10</td></tr><tr><th scope="row">Missed plan by more than $300M</th><td>4</td></tr><tr><th scope="row">Share of each miss covered by named program charges</th><td>98% or more</td></tr><tr><th scope="row">Company-years where sales beat the January midpoint</th><td>61%</td></tr></tbody></table></div>
+
+<p class="src">Findings: <a href="https://tarangj.com/where-the-plan-went/" target="_blank" rel="noopener noreferrer">tarangj.com/where-the-plan-went</a><br>Code: <a href="https://github.com/tarang-tj/where-the-plan-went" target="_blank" rel="noopener noreferrer">github.com/tarang-tj/where-the-plan-went</a></p>
+</div>
+<footer class="pf"><span>Finance project book</span><span>7</span></footer>
+</section>
+<section class="page left">
+<div class="pad">
+<p class="meta"><span>Independent research, 2026</span><span>Python, DuckDB, SQL, USAspending API</span></p>
+<h1>Who really gets aerospace contract dollars</h1>
+<p class="stand">Who really gets paid to build U.S. military and NASA aerospace? Contract records list a parent company&rsquo;s units one at a time, so the biggest suppliers look smaller than they are. I pulled every transaction for five fiscal years and rolled the records up to parent companies.</p>
+<p class="result"><b>82%</b><span>of DoD aerospace dollars go to five parent companies. Read the supplier records one by one and the top five appear to hold 45%.</span></p>
+<h2>What I decided, and why</h2>
+<ol class="why"><li><div><b>I built my own parent-company map.</b> USAspending records the parent as of each action, so Aerojet Rocketdyne only moves under L3Harris in FY2024. I applied today&rsquo;s owner to every year, and each subsidiary row cites a 10-K exhibit, a company announcement or the NSF list of federally funded research centers.</div></li><li><div><b>I reconciled to the cent before analyzing anything.</b> 874,769 transactions match the totals USAspending publishes, as of the October 26, 2026 pull.</div></li><li><div><b>I kept open-ended contracts in.</b> Contracts that agencies order against over time are 23.9% of NASA dollars. Leaving them out undercounts, and nothing warns you.</div></li><li><div><b>I picked the definition that gave the smaller number.</b> Defining DoD aerospace by product code gives a higher top-five share than defining it by industry code, so I used the industry code.</div></li></ol>
+<h2>What it does not measure</h2><p class="limit">The concentration figure describes one buyer&rsquo;s spending. It is a different thing from market share.</p>
+</div>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>8</span></footer>
+</section>
+<section class="page right">
+<figure class="bleed"><img src="img/aero-rollup.png" alt="Chart: top five supplier share of obligations. DoD 45% as reported and 82% rolled up to parent. NASA 37% and 44%."><figcaption>Top five supplier share, as reported and rolled up to parent</figcaption></figure><div class="pad"><div class="pair"><figure class="inset"><img src="img/aero-not-competed.png" alt="Chart: share of aerospace dollars that were not competed"><figcaption>Dollars that were not competed</figcaption></figure><table class="figs"><tbody><tr><th scope="row">DoD aerospace spend, FY2021 to FY2025</th><td>$499.4B</td></tr><tr><th scope="row">Lockheed Martin, as listed, then rolled up</th><td>21%, then 43%</td></tr><tr><th scope="row">Top five DoD suppliers, as listed</th><td>45%</td></tr><tr><th scope="row">Top five DoD suppliers, rolled up to parents</th><td>82%</td></tr><tr><th scope="row">DoD dollars not competed</th><td>87%</td></tr></tbody></table></div>
+
+<p class="src">Live findings: <a href="https://tarangj.com/aero-supplier-spend/" target="_blank" rel="noopener noreferrer">tarangj.com/aero-supplier-spend</a><br>Code: <a href="https://github.com/tarang-tj/aero-supplier-spend" target="_blank" rel="noopener noreferrer">github.com/tarang-tj/aero-supplier-spend</a></p>
+</div>
+<footer class="pf"><span>Finance project book</span><span>9</span></footer>
+</section>
+<section class="page left">
+<div class="pad">
+<p class="meta"><span>Independent research, 2026</span><span>Python, pandas, Process mining, Audit controls</span></p>
+<h1>Three-way match audit of a real ERP log</h1>
+<p class="stand">Before a supplier gets paid, the purchase order, the goods receipt and the invoice should agree. I wanted to see how often that held in a real company, so I audited a public log of one multinational&rsquo;s 2018 purchasing: 251,734 purchase-order items and 1,595,923 events.</p>
+<p class="result"><b>3,693</b><span>PO items invoiced before the PO existed</span></p>
+<h2>What I decided, and why</h2>
+<ol class="why"><li><div><b>I matched on counts and dates and left the amounts alone.</b> The dataset&rsquo;s description says event values add up to the item&rsquo;s worth. They do not. Of 9,644 items with two or more invoices, only 6 have invoice values that sum to the item value.</div></li><li><div><b>I checked the file against the publisher&rsquo;s own figures.</b> The original host was down, so the log came from a mirror, and a mirror can be altered. A script compares the parsed log with every figure the publisher states.</div></li><li><div><b>I reported the control that worked.</b> Where the system requires the goods receipt first, 0 of 15,182 items were invoiced before it. That row sits in the results next to the failures.</div></li><li><div><b>I planted bugs to test my own tests.</b> Nine deliberate mistakes, such as ignoring a reversed goods receipt, each have to turn the test suite red.</div></li></ol>
+<h2>What the log cannot show</h2><p class="limit">Values were anonymized by scaling, so I report counts and shares, never euros. The source does not name the ERP product, and I do not claim one.</p>
+</div>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>10</span></footer>
+</section>
+<section class="page right">
+<figure class="bleed"><img src="img/p2p-audit.jpg" alt="The live audit page: 5,000 real purchase-order items, 13 checks, 390 fail at least one"><figcaption>The audit running in a browser, tarangj.com/p2p-match-audit</figcaption></figure><div class="pad"><table class="figs"><tbody><tr><th scope="row">PO items audited</th><td>251,734</td></tr><tr><th scope="row">Order raised after the invoice</th><td>3,693 (1.47%)</td></tr><tr><th scope="row">Same person recorded and cleared an invoice</th><td>2,526 items, 15 people</td></tr><tr><th scope="row">Items that fail at least one check</th><td>7.21%</td></tr></tbody></table>
+
+<p class="src">Run the audit: <a href="https://tarangj.com/p2p-match-audit/" target="_blank" rel="noopener noreferrer">tarangj.com/p2p-match-audit</a><br>Code: <a href="https://github.com/tarang-tj/p2p-match-audit" target="_blank" rel="noopener noreferrer">github.com/tarang-tj/p2p-match-audit</a></p>
+</div>
+<footer class="pf"><span>Finance project book</span><span>11</span></footer>
+</section>
+<script>addEventListener('load', async () => { await document.fonts.ready; const bad = [];
+if (![...document.fonts].some((f) => f.family.includes('Schibsted') && f.status === 'loaded')) bad.push('font');
+document.querySelectorAll('.page').forEach((pg, i) => { const box = pg.getBoundingClientRect(), top = pg.querySelector('.pf').getBoundingClientRect().top;
+const tall = [...pg.children].some((el) => !el.classList.contains('pf') && el.getBoundingClientRect().bottom > top - 6);
+const wide = [...pg.querySelectorAll('*')].some((el) => !el.closest('.bleed') && !el.classList.contains('pad') && (el.getBoundingClientRect().right > box.right - 70 || (el instanceof HTMLElement && el.clientWidth && el.scrollWidth > el.clientWidth + 1)));
+const blank = [...pg.querySelectorAll('img')].some((im) => !im.naturalWidth);
+if (tall || wide || blank) bad.push(i + 1); });
+document.body.dataset.overflow = bad.length ? bad.join(' ') : 'none'; });</script>
+</body>
+</html>

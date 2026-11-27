@@ -8,7 +8,9 @@ import { lanes, projects } from '../src/lanes.mjs';
 
 const root = new URL('../', import.meta.url);
 const workFiles = readdirSync(new URL('work/', root)).filter((f) => f.endsWith('.html')).sort();
-const pages = ['index.html', ...workFiles.map((f) => `work/${f}`)];
+// The printable project books (scripts/build-book.mjs) are held to the same claim rules.
+const bookFiles = existsSync(new URL('book/', root)) ? readdirSync(new URL('book/', root)).filter((f) => f.endsWith('.html')).sort() : [];
+const pages = ['index.html', ...workFiles.map((f) => `work/${f}`), ...bookFiles.map((f) => `book/${f}`)];
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const html = pages.map(read).join('\n');
 const failures = [];
@@ -46,7 +48,7 @@ const plain = text
   .replace(/&#x([0-9a-f]+);?/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
   .replace(/&#(\d+);?/g, (_, d) => String.fromCodePoint(Number(d)))
   .replace(/&([a-z]+);?/gi, (m, n) => named[n] ?? m);
-const css = readFileSync(new URL('styles.css', root), 'utf8');
+const css = ['styles.css', ...(bookFiles.length ? ['book/book.css'] : [])].map(read).join('\n');
 const js = ['main.js', 'dots-layouts.js', 'dots-engine.js', 'story.js', 'hands-on.js', 'lens.js'].map(read).join('\n');
 // One web font, chosen on purpose: every stylesheet link to a font host must be exactly the
 // Schibsted Grotesk css2 URL, and the stock trio from the earlier dark version stays out.
@@ -86,8 +88,10 @@ const sandbox = { window: {}, document: { getElementById: () => null } };
 vm.runInNewContext(read('dots-layouts.js'), sandbox);
 const layoutNames = new Set(Object.keys(sandbox.window.Dots.layouts));
 for (const [, name] of home.matchAll(/data-layout="([^"]+)"/g)) if (!layoutNames.has(name)) fail(`step uses unknown dot layout ${name}`);
+// Required text must be on the site itself; the books repeat some of it and must not stand in.
+const siteText = pages.filter((p) => !p.startsWith('book/')).map(read).join('\n').replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ');
 for (const must of ['Major GPA: 3.7', 'June 2027', 'tarangjammalamadaka9@gmail.com', '54.4%', '33.3%', '0.3047', '4,433']) {
-  if (!text.includes(must)) fail(`missing required text: ${must}`);
+  if (!siteText.includes(must)) fail(`missing required text: ${must}`);
 }
 
 // Chart integrity: a bar's drawn width must equal value / max * 220 (the plot width), within 1px.
@@ -158,6 +162,7 @@ for (const p of projects) {
   if (!p.lanes.length || p.lanes.some((l) => !laneIds.has(l))) fail(`project ${p.id} has unknown or no lanes: [${p.lanes}]`);
   if (p.case && !cases.some((c) => c.slug === p.case)) fail(`project ${p.id} points at missing case ${p.case}`);
 }
+if (bookFiles.join() !== lanes.map((l) => `${l.id}.html`).sort().join()) fail(`book/ has [${bookFiles}] but lanes.mjs expects one book per lane; run scripts/build-book.mjs`);
 for (const l of lanes) {
   const n = projects.filter((p) => p.lanes.includes(l.id)).length;
   if (n < 3) fail(`lane ${l.id} has ${n} projects, needs at least 3`);
@@ -170,7 +175,7 @@ for (const l of lanes) {
 if ((home.match(/class="pcard"/g) || []).length !== projects.length) fail('card count does not match lanes.mjs');
 const allTab = home.match(/role="tab" id="all"[^>]*>[^<]*<small>(\d+)<\/small>/);
 if (!allTab || Number(allTab[1]) !== projects.length) fail(`All work tab says ${allTab && allTab[1]}, lanes.mjs has ${projects.length}`);
-for (const must of ['Second place, CED Finance Case Competition']) if (!text.includes(must)) fail(`missing required text: ${must}`);
+for (const must of ['Second place, CED Finance Case Competition']) if (!siteText.includes(must)) fail(`missing required text: ${must}`);
 
 // Link previews (LinkedIn, Slack) use og:image; without it they scrape the first picture on the page.
 const og = home.match(/<meta property="og:image" content="https:\/\/tarangj\.com\/portfolio\/([^"]+)">/);

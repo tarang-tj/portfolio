@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TJ Jammalamadaka | AI project book</title>
+<meta name="description" content="AI project book: 4 projects, each with what I decided, why, and the proof.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap">
+<link rel="stylesheet" href="book.css">
+</head>
+<body style="--hue:var(--red)" data-pages="11">
+<section class="page cover">
+<div class="pad">
+<p class="meta"><span>Project book</span><span>AI</span></p>
+<h1>Tarang (TJ) Jammalamadaka</h1>
+<p class="stand">AI tools people actually use, with the guardrails that keep them honest: the model plans, plain code computes, and checks stop bad runs.</p>
+<p class="stand">Management Information Systems, University of Washington Bothell. I graduate in June 2027 and I am looking for a full-time AI Engineer role.</p>
+<p class="src">tarangjammalamadaka9@gmail.com<br><a href="https://tarangj.com/portfolio/#ai" target="_blank" rel="noopener noreferrer">tarangj.com</a><br><a href="https://linkedin.com/in/tarang-tj/" target="_blank" rel="noopener noreferrer">linkedin.com/in/tarang-tj</a></p>
+</div>
+<footer class="pf"><span>AI project book</span><span>1</span></footer>
+</section>
+<section class="page slot">
+<div class="pad"><p class="meta"><span>Resume</span><span>AI</span></p><p class="stand">This page is replaced by the AI resume when the PDF is built.</p></div>
+<footer class="pf"><span>AI project book</span><span>2</span></footer>
+</section>
+<section class="page contents">
+<div class="pad">
+<p class="meta"><span>Contents</span><span>AI</span></p>
+<h1>4 projects, two pages each</h1>
+<p class="stand">The left page is why I did the work and what I decided along the way. The right page is the evidence: a picture of the work where I am allowed to show it, the figures, and where to check them.</p>
+<ol class="toc"><li><div><b>Replacing a manual data pull</b><span>The Coca-Cola Company, summer 2026</span></div><i>4</i></li><li><div><b>ragproof</b><span>Open source</span></div><i>6</i></li><li><div><b>AutoAppli</b><span>Product I built</span></div><i>8</i></li><li><div><b>SyllabusAI</b><span>Product I ran, Mar to Aug 2026</span></div><i>10</i></li></ol>
+</div>
+<footer class="pf"><span>AI project book</span><span>3</span></footer>
+</section>
+<section class="page left">
+<div class="pad">
+<p class="meta"><span>AI MarTech Intern, Ignite Program, The Coca-Cola Company, summer 2026</span><span>Azure OpenAI, Python, Power BI, Excel</span></p>
+<h1>Replacing a manual data pull</h1>
+<p class="stand">A recurring analytical request took a four-person team about three days to pull by hand. I interviewed 10 of the people who relied on it, then built an internal tool to replace the manual pull.</p>
+<p class="result"><b>~50</b><span>people used the tool I built</span></p>
+<h2>What I decided, and why</h2>
+<ol class="why"><li><div><b>I kept the model away from the arithmetic.</b> Azure OpenAI plans the query. Plain Python computes every figure over a 25 to 30 million row backend, and the model&rsquo;s output is schema validated first.</div></li><li><div><b>I made the tool stop when two systems disagree.</b> More than 50 reconciliation checks run across Excel, Power BI and Python. On a mismatch the run halts and reports it. The checks caught nine.</div></li><li><div><b>I chased a discrepancy that kept recurring.</b> It traced to the order in which figures were rounded. I wrote the calculation standard the team adopted.</div></li></ol>
+
+</div>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>4</span></footer>
+</section>
+<section class="page right">
+<div class="pad top"><figure class="vis"><div class="win "><div class="win-bar"><i></i><i></i><i></i><span>run log  (illustration)</span></div><div class="win-body"><pre class="log">
+<b>$</b> run brand-review
+  plan query, schema-checked   <em>ok</em>
+  compute 25 to 30M rows       <em>ok</em>
+  reconcile Excel, BI, Python  <em>ok</em>
+  reconcile one figure       <strong>HALT</strong>
+  <strong>&gt;</strong> two systems disagree
+  <strong>&gt;</strong> run stopped, mismatch reported
+<b>$</b> _</pre></div></div></figure><table class="figs"><tbody><tr><th scope="row">Manual pull it replaced</th><td>4 people, ~3 days</td></tr><tr><th scope="row">Direct users</th><td>~50</td></tr><tr><th scope="row">Rows in the backend</th><td>25 to 30M</td></tr><tr><th scope="row">Reconciliation checks</th><td>50+</td></tr><tr><th scope="row">Mismatches caught</th><td>9</td></tr><tr><th scope="row">Employees reached by its output</th><td>500+</td></tr></tbody></table>
+<p class="note">The tool, its code and its data are internal to the company, so the window above is an illustration of how a run behaves, not a screenshot.</p>
+
+</div>
+<footer class="pf"><span>AI project book</span><span>5</span></footer>
+</section>
+<section class="page left">
+<div class="pad">
+<p class="meta"><span>Open source</span><span>Python, Retrieval evaluation</span></p>
+<h1>ragproof</h1>
+<p class="stand">When an AI system that answers from documents gets something wrong, the cause is often that it fetched the wrong passages. I built an open-source harness that scores retrieval, so a regression shows up as a number.</p>
+<p class="result"><b>0.720</b><span>retrieval score (nDCG@10) for a small dense model on a public benchmark, against 0.560 for keyword search.</span></p>
+<h2>What I decided, and why</h2>
+<ol class="why"><li><div><b>I benchmarked on a public dataset.</b> BEIR SciFact has 5,183 documents and 300 test queries, and anyone can rerun the numbers.</div></li><li><div><b>I labeled my weak baseline as weak.</b> BM25 scores 0.560 here, but it is untuned. The README says a tuned one scores about 0.66.</div></li><li><div><b>I printed a result I did not expect.</b> On SciFact, dense retrieval alone (0.720) beat hybrid (0.609). The table shows it as it came out.</div></li><li><div><b>I put the benchmark on a schedule.</b> A GitHub Action scores the most-downloaded small embedding models each month.</div></li></ol>
+
+</div>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>6</span></footer>
+</section>
+<section class="page right">
+<div class="pad top"><figure class="vis"><div class="win "><div class="win-bar"><i></i><i></i><i></i><span>ragproof / BEIR SciFact</span></div><div class="win-body"><svg class="chart" viewBox="0 0 400 110" role="img" aria-label="nDCG@10 on BEIR SciFact: dense bge-small 0.720, hybrid fusion 0.609, untuned BM25 0.560"><text class="t" x="0" y="23">Dense (bge-small)</text><rect class="bar" x="120" y="11" data-value="0.72" data-max="0.8" data-shown="0.720" height="16" width="198"/><text class="v" x="326" y="23">0.720</text><text class="t" x="0" y="57">Hybrid fusion</text><rect class="bar alt" x="120" y="45" data-value="0.609" data-max="0.8" data-shown="0.609" height="16" width="167"/><text class="v" x="295" y="57">0.609</text><text class="t" x="0" y="91">BM25, untuned</text><rect class="bar alt" x="120" y="79" data-value="0.56" data-max="0.8" data-shown="0.560" height="16" width="154"/><text class="v" x="282" y="91">0.560</text></svg><p class="cap">nDCG@10, higher is better. 5,183 documents, 300 test queries.</p></div></div></figure>
+
+<p class="src">Code: <a href="https://github.com/tarang-tj/ragproof" target="_blank" rel="noopener noreferrer">github.com/tarang-tj/ragproof</a></p>
+</div>
+<footer class="pf"><span>AI project book</span><span>7</span></footer>
+</section>
+<section class="page left">
+<div class="pad">
+<p class="meta"><span>Product I built</span><span>Next.js, TypeScript, Claude API</span></p>
+<h1>AutoAppli</h1>
+<p class="stand">A job search is a pipeline, and most students cannot see where theirs is leaking. I built AutoAppli to find roles, tailor a resume and track every application on a board. About 400 student testers used it each week.</p>
+<p class="result"><b>~400</b><span>weekly users</span></p>
+<h2>What I decided, and why</h2>
+<ol class="why"><li><div><b>I decided it would never apply for you.</b> It does not submit applications or fill in forms. The user clicks apply on the company&rsquo;s own page, and the Chrome extension only reads a page to save the job.</div></li><li><div><b>I made the match score explain itself.</b> The scorer shows its reasoning one dimension at a time.</div></li><li><div><b>I checked the job boards against the live sites.</b> Jobs come from 11 applicant-tracking sources and 357 boards validated live.</div></li></ol>
+
+</div>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>8</span></footer>
+</section>
+<section class="page right">
+<div class="pad top"><ul class="big"><li><b>~400</b><span>Weekly users</span></li><li><b>11</b><span>Applicant-tracking sources</span></li><li><b>357</b><span>Job boards validated live</span></li></ul>
+
+<p class="src">Site: <a href="https://autoappli.com" target="_blank" rel="noopener noreferrer">autoappli.com</a></p>
+</div>
+<footer class="pf"><span>AI project book</span><span>9</span></footer>
+</section>
+<section class="page left">
+<div class="pad">
+<p class="meta"><span>Product I ran, Mar to Aug 2026</span><span>Node, Supabase, Claude API</span></p>
+<h1>SyllabusAI</h1>
+<p class="stand">A syllabus is full of deadlines that rarely make it into a calendar. I built SyllabusAI to turn one into dated calendar events, and ran it as a free tool from March to August 2026.</p>
+<p class="result"><b>1,055</b><span>automated tests</span></p>
+<h2>What I decided, and why</h2>
+<ol class="why"><li><div><b>I put every AI call through one wrapper.</b> Six study features use the Claude API, and the wrapper records usage for each request.</div></li><li><div><b>I capped what one user could cost.</b> Each user has a ceiling on AI spend.</div></li><li><div><b>I tested the database contract.</b> One of the 1,055 automated tests fails if the schema drifts from what the code expects.</div></li><li><div><b>I exported to the calendars students already use.</b> Google Calendar, Apple Calendar, Outlook and .ics files.</div></li></ol>
+
+</div>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>10</span></footer>
+</section>
+<section class="page right">
+<div class="pad top"><ul class="big"><li><b>1,055</b><span>Automated tests</span></li><li><b>6</b><span>AI features on the Claude API</span></li><li><b>March to August 2026</b><span>Ran</span></li></ul>
+
+<p class="src">Site: <a href="https://syllabusai.net" target="_blank" rel="noopener noreferrer">syllabusai.net</a></p>
+</div>
+<footer class="pf"><span>AI project book</span><span>11</span></footer>
+</section>
+<script>addEventListener('load', async () => { await document.fonts.ready; const bad = [];
+if (![...document.fonts].some((f) => f.family.includes('Schibsted') && f.status === 'loaded')) bad.push('font');
+document.querySelectorAll('.page').forEach((pg, i) => { const box = pg.getBoundingClientRect(), top = pg.querySelector('.pf').getBoundingClientRect().top;
+const tall = [...pg.children].some((el) => !el.classList.contains('pf') && el.getBoundingClientRect().bottom > top - 6);
+const wide = [...pg.querySelectorAll('*')].some((el) => !el.closest('.bleed') && !el.classList.contains('pad') && (el.getBoundingClientRect().right > box.right - 70 || (el instanceof HTMLElement && el.clientWidth && el.scrollWidth > el.clientWidth + 1)));
+const blank = [...pg.querySelectorAll('img')].some((im) => !im.naturalWidth);
+if (tall || wide || blank) bad.push(i + 1); });
+document.body.dataset.overflow = bad.length ? bad.join(' ') : 'none'; });</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+/* Project book: US Letter pages for print and for a shared screen. An editorial report:
+   a heavy sans for headlines and labels, the resume's serif for reading, rules in place of boxes,
+   pictures to the paper edge. One color per lane, used only on the decision numerals. */
+:root {
+  --ink: #111; --dim: #555; --line: #bbb;
+  --red: #b3001f; --blue: #1f6f99; --gold: #8a5800; --green: #2a6b43; --hue: var(--ink);
+  --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: Charter, "Bitstream Charter", Georgia, serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 8.5in 11in; margin: 0; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; background: #ccc; color: var(--ink); font: 400 11.5pt/1.5 var(--serif); }
+p, ul, ol, h1, h2, figure, table { margin: 0; }
+a { color: inherit; }
+
+/* A sheet is exactly one page tall, so content that does not fit would run over the footer.
+   The fit script in each book reports that and scripts/book-pdf.py fails the build on it. */
+.page { width: 8.5in; height: 11in; margin: 0 auto 16px; background: #fff; position: relative; overflow: hidden; break-after: page; }
+.pad { padding: .75in .85in 0; }
+.right .pad { padding-top: .3in; }
+.right .pad.top { padding-top: .75in; }
+.pf { position: absolute; left: .85in; right: .85in; bottom: .4in; display: flex; justify-content: space-between; font: 500 9pt var(--sans); }
+
+.meta { display: flex; justify-content: space-between; gap: 24px; font: 500 10pt var(--sans); border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+.meta span:last-child { text-align: right; }
+h1 { font: 900 36pt/1.04 var(--sans); letter-spacing: -.02em; margin: 28px 0 20px; }
+.stand { font-size: 14.5pt; line-height: 1.42; }
+.stand + .stand { margin-top: 14px; }
+.result { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--ink); display: flex; align-items: baseline; gap: 20px; }
+.result b { font: 900 28pt/1 var(--sans); white-space: nowrap; }
+.result span { font: 500 12pt/1.35 var(--sans); }
+h2 { font: 800 12pt var(--sans); margin: 26px 0 4px; }
+
+/* Each decision: a numeral, the decision in bold, then the reason. */
+.why { list-style: none; padding: 0; counter-reset: n; }
+.why li { counter-increment: n; display: grid; grid-template-columns: .45in 1fr; padding: 10px 0; border-top: 1px solid var(--line); }
+.why li::before { content: counter(n); font: 900 17pt/1.1 var(--sans); color: var(--hue); }
+.why b { font-weight: 700; }
+.limit { padding-top: 10px; border-top: 1px solid var(--line); }
+
+/* Right page. */
+figure.bleed img { display: block; width: 100%; height: auto; }
+figure.bleed figcaption { padding: 6px .85in 0; }
+figcaption { font: 500 9.5pt var(--sans); margin-top: 5px; }
+figure.inset img { display: block; width: 100%; height: auto; border: 1px solid var(--ink); }
+.pair { display: grid; grid-template-columns: 1.5fr 1fr; gap: .3in; align-items: start; }
+.pair .figs { font-size: 10pt; }
+.figs { width: 100%; border-collapse: collapse; font: 500 11pt var(--sans); }
+.figs th, .figs td { padding: 8px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.figs tr:first-child th, .figs tr:first-child td { border-top: 1px solid var(--ink); }
+.figs th { font-weight: 500; padding-right: 14px; }
+.figs td { font-weight: 800; text-align: right; }
+.note { font: 500 9.5pt/1.45 var(--sans); color: var(--dim); margin-top: 14px; }
+.src { font: 500 10pt/1.6 var(--sans); margin-top: 16px; overflow-wrap: anywhere; }
+.vis { margin-bottom: 22px; }
+.big { list-style: none; padding: 0; }
+.big li { display: grid; grid-template-columns: 2.5in 1fr; gap: 22px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--ink); }
+.big b { font: 900 30pt/1.05 var(--sans); }
+.big span { font: 500 12pt/1.35 var(--sans); }
+
+/* Cover and contents. */
+.cover h1 { font-size: 46pt; margin-top: 2.6in; }
+.cover .src { margin-top: 30px; font-size: 11.5pt; }
+.toc { list-style: none; padding: 0; margin-top: 28px; }
+.toc li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 13px 0; border-top: 1px solid var(--line); }
+.toc b { display: block; font: 800 13.5pt var(--sans); }
+.toc span { font: 500 10.5pt var(--sans); color: var(--dim); }
+.toc i { font: 900 15pt var(--sans); font-style: normal; color: var(--hue); }
+
+/* The site's work-sample windows (src/visuals.mjs), squared off for print. */
+.win { border: 1px solid var(--ink); }
+.win-bar { display: flex; align-items: center; gap: 6px; padding: 7px 12px; border-bottom: 1px solid var(--ink); }
+.win-bar i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--ink); }
+.win-bar span { margin-left: 8px; font: 9.5pt var(--mono); }
+.win-body { padding: 18px 20px; }
+.win pre { margin: 0 0 10px; font: 12pt/1.7 var(--mono); white-space: pre-wrap; }
+.win pre b { color: var(--blue); } .win pre em { color: var(--green); font-style: normal; } .win pre strong { color: var(--red); }
+.chart { width: 100%; height: auto; display: block; }
+.chart .t { font: 500 13px var(--sans); fill: var(--ink); } .chart .v { font: 700 12px var(--mono); fill: var(--ink); }
+.bar { fill: var(--hue); } .bar.alt { fill: #9c958a; }
+.cap, .nb { margin: 8px 0 0; font: 500 9.5pt var(--sans); color: var(--dim); } .nb { font-family: var(--mono); margin-bottom: 8px; }
+.legend { display: flex; gap: 16px; font: 500 9.5pt var(--sans); margin: 0 0 8px; }
+.legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; background: var(--hue); } .legend i.alt { background: #9c958a; }
+
+@media print { body { background: none; } .page { margin: 0; } }

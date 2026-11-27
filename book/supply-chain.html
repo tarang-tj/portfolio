@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TJ Jammalamadaka | Supply chain project book</title>
+<meta name="description" content="Supply chain project book: 5 projects, each with what I decided, why, and the proof.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap">
+<link rel="stylesheet" href="book.css">
+</head>
+<body style="--hue:var(--gold)" data-pages="13">
+<section class="page cover">
+<div class="pad">
+<p class="meta"><span>Project book</span><span>Supply chain</span></p>
+<h1>Tarang (TJ) Jammalamadaka</h1>
+<p class="stand">Procurement spend, purchase-to-pay controls and demand variability, built on real public data instead of class datasets.</p>
+<p class="stand">Management Information Systems, University of Washington Bothell. I graduate in June 2027 and I am looking for a full-time Supply Chain Analyst role.</p>
+<p class="src">tarangjammalamadaka9@gmail.com<br><a href="https://tarangj.com/portfolio/#supply-chain" target="_blank" rel="noopener noreferrer">tarangj.com</a><br><a href="https://linkedin.com/in/tarang-tj/" target="_blank" rel="noopener noreferrer">linkedin.com/in/tarang-tj</a></p>
+</div>
+<footer class="pf"><span>Supply chain project book</span><span>1</span></footer>
+</section>
+<section class="page slot">
+<div class="pad"><p class="meta"><span>Resume</span><span>Supply chain</span></p><p class="stand">This page is replaced by the Supply chain resume when the PDF is built.</p></div>
+<footer class="pf"><span>Supply chain project book</span><span>2</span></footer>
+</section>
+<section class="page contents">
+<div class="pad">
+<p class="meta"><span>Contents</span><span>Supply chain</span></p>
+<h1>5 projects, two pages each</h1>
+<p class="stand">The left page is why I did the work and what I decided along the way. The right page is the evidence: a picture of the work where I am allowed to show it, the figures, and where to check them.</p>
+<ol class="toc"><li><div><b>Who really gets aerospace contract dollars</b><span>Independent research, 2026</span></div><i>4</i></li><li><div><b>Three-way match audit of a real ERP log</b><span>Independent research, 2026</span></div><i>6</i></li><li><div><b>Testing the bullwhip effect</b><span>Independent research, 2026</span></div><i>8</i></li><li><div><b>Seeing Boeing&rsquo;s production rate from the sky</b><span>Independent build, 2026</span></div><i>10</i></li><li><div><b>Satellites as a supply chain</b><span>Independent build, 2026</span></div><i>12</i></li></ol>
+</div>
+<footer class="pf"><span>Supply chain project book</span><span>3</span></footer>
+</section>
+<section class="page left">
+<div class="pad">
+<p class="meta"><span>Independent research, 2026</span><span>Python, DuckDB, SQL, USAspending API</span></p>
+<h1>Who really gets aerospace contract dollars</h1>
+<p class="stand">Who really gets paid to build U.S. military and NASA aerospace? Contract records list a parent company&rsquo;s units one at a time, so the biggest suppliers look smaller than they are. I pulled every transaction for five fiscal years and rolled the records up to parent companies.</p>
+<p class="result"><b>82%</b><span>of DoD aerospace dollars go to five parent companies. Read the supplier records one by one and the top five appear to hold 45%.</span></p>
+<h2>What I decided, and why</h2>
+<ol class="why"><li><div><b>I built my own parent-company map.</b> USAspending records the parent as of each action, so Aerojet Rocketdyne only moves under L3Harris in FY2024. I applied today&rsquo;s owner to every year, and each subsidiary row cites a 10-K exhibit, a company announcement or the NSF list of federally funded research centers.</div></li><li><div><b>I reconciled to the cent before analyzing anything.</b> 874,769 transactions match the totals USAspending publishes, as of the October 26, 2026 pull.</div></li><li><div><b>I kept open-ended contracts in.</b> Contracts that agencies order against over time are 23.9% of NASA dollars. Leaving them out undercounts, and nothing warns you.</div></li><li><div><b>I picked the definition that gave the smaller number.</b> Defining DoD aerospace by product code gives a higher top-five share than defining it by industry code, so I used the industry code.</div></li></ol>
+<h2>What it does not measure</h2><p class="limit">The concentration figure describes one buyer&rsquo;s spending. It is a different thing from market share.</p>
+</div>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>4</span></footer>
+</section>
+<section class="page right">
+<figure class="bleed"><img src="img/aero-rollup.png" alt="Chart: top five supplier share of obligations. DoD 45% as reported and 82% rolled up to parent. NASA 37% and 44%."><figcaption>Top five supplier share, as reported and rolled up to parent</figcaption></figure><div class="pad"><div class="pair"><figure class="inset"><img src="img/aero-not-competed.png" alt="Chart: share of aerospace dollars that were not competed"><figcaption>Dollars that were not competed</figcaption></figure><table class="figs"><tbody><tr><th scope="row">DoD aerospace spend, FY2021 to FY2025</th><td>$499.4B</td></tr><tr><th scope="row">Lockheed Martin, as listed, then rolled up</th><td>21%, then 43%</td></tr><tr><th scope="row">Top five DoD suppliers, as listed</th><td>45%</td></tr><tr><th scope="row">Top five DoD suppliers, rolled up to parents</th><td>82%</td></tr><tr><th scope="row">DoD dollars not competed</th><td>87%</td></tr></tbody></table></div>
+
+<p class="src">Live findings: <a href="https://tarangj.com/aero-supplier-spend/" target="_blank" rel="noopener noreferrer">tarangj.com/aero-supplier-spend</a><br>Code: <a href="https://github.com/tarang-tj/aero-supplier-spend" target="_blank" rel="noopener noreferrer">github.com/tarang-tj/aero-supplier-spend</a></p>
+</div>
+<footer class="pf"><span>Supply chain project book</span><span>5</span></footer>
+</section>
+<section class="page left">
+<div class="pad">
+<p class="meta"><span>Independent research, 2026</span><span>Python, pandas, Process mining, Audit controls</span></p>
+<h1>Three-way match audit of a real ERP log</h1>
+<p class="stand">Before a supplier gets paid, the purchase order, the goods receipt and the invoice should agree. I wanted to see how often that held in a real company, so I audited a public log of one multinational&rsquo;s 2018 purchasing: 251,734 purchase-order items and 1,595,923 events.</p>
+<p class="result"><b>3,693</b><span>PO items invoiced before the PO existed</span></p>
+<h2>What I decided, and why</h2>
+<ol class="why"><li><div><b>I matched on counts and dates and left the amounts alone.</b> The dataset&rsquo;s description says event values add up to the item&rsquo;s worth. They do not. Of 9,644 items with two or more invoices, only 6 have invoice values that sum to the item value.</div></li><li><div><b>I checked the file against the publisher&rsquo;s own figures.</b> The original host was down, so the log came from a mirror, and a mirror can be altered. A script compares the parsed log with every figure the publisher states.</div></li><li><div><b>I reported the control that worked.</b> Where the system requires the goods receipt first, 0 of 15,182 items were invoiced before it. That row sits in the results next to the failures.</div></li><li><div><b>I planted bugs to test my own tests.</b> Nine deliberate mistakes, such as ignoring a reversed goods receipt, each have to turn the test suite red.</div></li></ol>
+<h2>What the log cannot show</h2><p class="limit">Values were anonymized by scaling, so I report counts and shares, never euros. The source does not name the ERP product, and I do not claim one.</p>
+</div>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>6</span></footer>
+</section>
+<section class="page right">
+<figure class="bleed"><img src="img/p2p-audit.jpg" alt="The live audit page: 5,000 real purchase-order items, 13 checks, 390 fail at least one"><figcaption>The audit running in a browser, tarangj.com/p2p-match-audit</figcaption></figure><div class="pad"><table class="figs"><tbody><tr><th scope="row">PO items audited</th><td>251,734</td></tr><tr><th scope="row">Order raised after the invoice</th><td>3,693 (1.47%)</td></tr><tr><th scope="row">Same person recorded and cleared an invoice</th><td>2,526 items, 15 people</td></tr><tr><th scope="row">Items that fail at least one check</th><td>7.21%</td></tr></tbody></table>
+
+<p class="src">Run the audit: <a href="https://tarangj.com/p2p-match-audit/" target="_blank" rel="noopener noreferrer">tarangj.com/p2p-match-audit</a><br>Code: <a href="https://github.com/tarang-tj/p2p-match-audit" target="_blank" rel="noopener noreferrer">github.com/tarang-tj/p2p-match-audit</a></p>
+</div>
+<footer class="pf"><span>Supply chain project book</span><span>7</span></footer>
+</section>
+<section class="page left">
+<div class="pad">
+<p class="meta"><span>Independent research, 2026</span><span>Python, Census data, Bootstrap tests</span></p>
+<h1>Testing the bullwhip effect</h1>
+<p class="stand">The bullwhip effect says order swings grow at each step up a supply chain. A 2007 study by Cachon, Randall and Schmidt tested it on U.S. Census data. I reran their method on 34 years of retail, wholesale and manufacturing data, extended through 2025.</p>
+<p class="result"><b>0 of 96</b><span>ways of measuring it show most retail industries amplifying demand. For wholesale, 87 of 96 do.</span></p>
+<h2>What I decided, and why</h2>
+<ol class="why"><li><div><b>I wrote down every place I departed from the paper.</b> The paper used 74 industries and I have 44, because FRED lacks several retail inventory series and I dropped aggregates that overlap.</div></li><li><div><b>I made the profit margin a setting.</b> The paper used monthly Census margins and I did not have that table. Every result is run at 0, 15, 30 and 45% margin, so a reader can see how much the choice matters.</div></li><li><div><b>I added a bootstrap interval to the paper&rsquo;s test.</b> Monthly growth rates are correlated from one month to the next, and a test that treats them as independent overstates its precision.</div></li><li><div><b>I left broken cells broken.</b> For clothing stores in April 2020, two of the margin settings make imputed production negative, which cannot be logged. Those cells are recorded as undefined.</div></li></ol>
+
+</div>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>8</span></footer>
+</section>
+<section class="page right">
+<figure class="bleed"><img src="img/bullwhip-split.png" alt="Chart: industries that amplify demand with seasonality kept and with it removed"><figcaption>The same industries with seasonality kept and removed</figcaption></figure><div class="pad"><table class="figs"><tbody><tr><th scope="row">Industries tested</th><td>44</td></tr><tr><th scope="row">Wholesale: ways of measuring where most industries amplify</th><td>87 of 96</td></tr><tr><th scope="row">Retail: ways of measuring where most industries amplify</th><td>0 of 96</td></tr><tr><th scope="row">Retail results that look like amplifying only after seasonality is removed</th><td>82%</td></tr></tbody></table>
+
+<p class="src">Memo and charts: <a href="https://tarangj.com/bullwhip-audit/" target="_blank" rel="noopener noreferrer">tarangj.com/bullwhip-audit</a><br>Code: <a href="https://github.com/tarang-tj/bullwhip-audit" target="_blank" rel="noopener noreferrer">github.com/tarang-tj/bullwhip-audit</a></p>
+</div>
+<footer class="pf"><span>Supply chain project book</span><span>9</span></footer>
+</section>
+<section class="page left">
+<div class="pad">
+<p class="meta"><span>Independent build, 2026</span><span>Python, three.js, ADS-B data</span></p>
+<h1>Seeing Boeing&rsquo;s production rate from the sky</h1>
+<p class="stand">Every new Boeing jet has to make a first flight, and flight-tracking history is public. I wanted to know whether counting first flights would show the production rate, so I compared my count with the deliveries Boeing reports.</p>
+<p class="result"><b>81%</b><span>of the 737 deliveries Boeing reported showed up as first flights I could see: 624 of 774 over 20 months.</span></p>
+<h2>What I decided, and why</h2>
+<ol class="why"><li><div><b>I wrote down what counts as a first flight before counting.</b> It is the first airborne leg, under a Boeing callsign, of an airframe never seen before, out of Renton or Paine Field, after a 30-day warm-up.</div></li><li><div><b>I named the gaps.</b> 647 days were scanned and 28 are missing. The missing days are listed on the page.</div></li><li><div><b>I kept unknowns out of the comparison.</b> 62 first flights out of Paine Field have no known type yet. They are shown on their own line.</div></li><li><div><b>I compared over 20 months, not month by month.</b> A jet flies weeks before it is handed over, and a receiver can miss a flight, so the two counts should track over a year and will not match in any one month.</div></li></ol>
+<h2>What I got wrong first</h2><p class="limit">My first count treated any jet a database listed as Boeing-owned as a test aircraft. That removed delivered Southwest, United and American 737s, because databases keep the manufacturer as owner long after delivery. A second count, written from scratch without the pipeline&rsquo;s code, disagreed by 57 airframes. A jet is now classified by the callsign it flies under.</p>
+</div>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>10</span></footer>
+</section>
+<section class="page right">
+<figure class="bleed"><img src="img/first-flight-explore.jpg" alt="A new Boeing jet over Paine Field in the 3D view, with its first-flight record"><figcaption>One jet&rsquo;s first-flight record in the 3D view, tarangj.com/first-flight</figcaption></figure><div class="pad"><div class="pair"><figure class="inset"><img src="img/first-flight-ledger.jpg" alt="The ledger: first flights seen against Boeing reported deliveries for the 737, 767 and 777"><figcaption>The ledger</figcaption></figure><table class="figs"><tbody><tr><th scope="row">737 first flights seen, of deliveries reported</th><td>624 of 774 (81%)</td></tr><tr><th scope="row">767</th><td>36 of 56</td></tr><tr><th scope="row">777</th><td>34 of 54</td></tr><tr><th scope="row">Days of history scanned</th><td>647</td></tr></tbody></table></div>
+
+<p class="src">Explore it: <a href="https://tarangj.com/first-flight/" target="_blank" rel="noopener noreferrer">tarangj.com/first-flight</a><br>Code: <a href="https://github.com/tarang-tj/first-flight" target="_blank" rel="noopener noreferrer">github.com/tarang-tj/first-flight</a></p>
+</div>
+<footer class="pf"><span>Supply chain project book</span><span>11</span></footer>
+</section>
+<section class="page left">
+<div class="pad">
+<p class="meta"><span>Independent build, 2026</span><span>JavaScript, three.js, CelesTrak data</span></p>
+<h1>Satellites as a supply chain</h1>
+<p class="stand">Amazon builds its Leo satellites in Kirkland and SpaceX builds Starlink in Redmond, both a short drive from the UW Bothell campus. I wanted to watch each constellation as a production line: factory, launch, orbit raising, on station, retired.</p>
+<p class="result"><b>about 20 days</b><span>implied time for a Starlink satellite to climb from launch to its operating altitude, from counts of satellites in each stage.</span></p>
+<h2>What I decided, and why</h2>
+<ol class="why"><li><div><b>I let the data define the shells.</b> An operating shell is any altitude band that holds at least 3% of a fleet. The altitudes are not typed in.</div></li><li><div><b>I defined each stage by a rule.</b> A satellite outside every shell counts as raising if it launched in the last 180 days, and as descending otherwise.</div></li><li><div><b>I used Little&rsquo;s Law for time to raise.</b> It is the factory rule that time in a stage equals work in progress divided by throughput. Satellites raising divided by launches a day over 90 days gives about 20 days for Starlink. Amazon Leo had no launches in that window, so the page says the figure is undefined.</div></li><li><div><b>I wrote down what the page does not know.</b> It says "last Amazon Leo launch in the catalog" and does not claim launches are paused. Public data does not say which building made which satellite.</div></li></ol>
+<h2>What it does not model</h2><p class="limit">Brightness. "Visible" means above 10 degrees, sunlit, with the sun at least 6 degrees below the horizon at campus.</p>
+</div>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>12</span></footer>
+</section>
+<section class="page right">
+<figure class="bleed"><img src="img/overhead-orbit.jpg" alt="Every active satellite around the Earth, colored by type"><figcaption>Every active satellite, tarangj.com/overhead</figcaption></figure><div class="pad"><div class="pair"><figure class="inset"><img src="img/overhead-line.jpg" alt="The Line: Amazon Leo and Starlink stage counts from launched to decayed"><figcaption>Each constellation as a production line</figcaption></figure><table class="figs"><tbody><tr><th scope="row">Active satellites (Nov 8, 2026 run)</th><td>16,896</td></tr><tr><th scope="row">Amazon Leo payloads launched (Nov 7, 2026)</th><td>398</td></tr><tr><th scope="row">Starlink payloads launched (Nov 7, 2026)</th><td>13,024</td></tr></tbody></table></div>
+
+<p class="src">Look up: <a href="https://tarangj.com/overhead/" target="_blank" rel="noopener noreferrer">tarangj.com/overhead</a><br>Code: <a href="https://github.com/tarang-tj/overhead" target="_blank" rel="noopener noreferrer">github.com/tarang-tj/overhead</a></p>
+</div>
+<footer class="pf"><span>Supply chain project book</span><span>13</span></footer>
+</section>
+<script>addEventListener('load', async () => { await document.fonts.ready; const bad = [];
+if (![...document.fonts].some((f) => f.family.includes('Schibsted') && f.status === 'loaded')) bad.push('font');
+document.querySelectorAll('.page').forEach((pg, i) => { const box = pg.getBoundingClientRect(), top = pg.querySelector('.pf').getBoundingClientRect().top;
+const tall = [...pg.children].some((el) => !el.classList.contains('pf') && el.getBoundingClientRect().bottom > top - 6);
+const wide = [...pg.querySelectorAll('*')].some((el) => !el.closest('.bleed') && !el.classList.contains('pad') && (el.getBoundingClientRect().right > box.right - 70 || (el instanceof HTMLElement && el.clientWidth && el.scrollWidth > el.clientWidth + 1)));
+const blank = [...pg.querySelectorAll('img')].some((im) => !im.naturalWidth);
+if (tall || wide || blank) bad.push(i + 1); });
+document.body.dataset.overflow = bad.length ? bad.join(' ') : 'none'; });</script>
+</body>
+</html>
