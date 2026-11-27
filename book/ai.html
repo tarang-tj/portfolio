@@ -29,6 +29,7 @@
 <p class="meta"><span>Contents</span><span>AI</span></p>
 <h1>4 projects, two pages each</h1>
 <p class="stand">The left page is why I did the work and what I decided along the way. The right page is the evidence: a picture of the work where I am allowed to show it, the figures, and where to check them.</p>
+<p class="note built">I led the independent projects in this book and used AI coding tools to support the build.</p>
 <ol class="toc"><li><div><b>Replacing a manual data pull</b><span>The Coca-Cola Company, summer 2026</span></div><i>4</i></li><li><div><b>ragproof</b><span>Open source</span></div><i>6</i></li><li><div><b>AutoAppli</b><span>Product I built</span></div><i>8</i></li><li><div><b>SyllabusAI</b><span>Product I ran, Mar to Aug 2026</span></div><i>10</i></li></ol>
 </div>
 <footer class="pf"><span>AI project book</span><span>3</span></footer>
@@ -38,10 +39,10 @@
 <p class="meta"><span>AI MarTech Intern, Ignite Program, The Coca-Cola Company, summer 2026</span><span>Azure OpenAI, Python, Power BI, Excel</span></p>
 <h1>Replacing a manual data pull</h1>
 <p class="stand">A recurring analytical request took a four-person team about three days to pull by hand. I interviewed 10 of the people who relied on it, then built an internal tool to replace the manual pull.</p>
-<p class="result"><b>~50</b><span>people used the tool I built</span></p>
+<p class="result"><b>4 people, 3 days</b><span>is what the request used to take. People now run it themselves, with no manual pull unless the request is a special one.</span></p>
 <h2>What I decided, and why</h2>
 <ol class="why"><li><div><b>I kept the model away from the arithmetic.</b> Azure OpenAI plans the query. Plain Python computes every figure over a 25 to 30 million row backend, and the model&rsquo;s output is schema validated first.</div></li><li><div><b>I made the tool stop when two systems disagree.</b> More than 50 reconciliation checks run across Excel, Power BI and Python. On a mismatch the run halts and reports it. The checks caught nine.</div></li><li><div><b>I chased a discrepancy that kept recurring.</b> It traced to the order in which figures were rounded. I wrote the calculation standard the team adopted.</div></li></ol>
-
+<h2>Where it is now</h2><p class="limit">About 50 people use it directly. The team still uses it, and it is being scaled to cover all 200 markets.</p>
 </div>
 <footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>4</span></footer>
 </section>
@@ -83,8 +84,8 @@
 <div class="pad">
 <p class="meta"><span>Product I built</span><span>Next.js, TypeScript, Claude API</span></p>
 <h1>AutoAppli</h1>
-<p class="stand">A job search is a pipeline, and most students cannot see where theirs is leaking. I built AutoAppli to find roles, tailor a resume and track every application on a board. About 400 student testers used it each week.</p>
-<p class="result"><b>~400</b><span>weekly users</span></p>
+<p class="stand">A job search is a pipeline, and most students cannot see where theirs is leaking. I built AutoAppli to find roles, tailor a resume and track every application on a board. I recruited about 400 students to test it, and they used it each week.</p>
+<p class="result"><b>~400</b><span>students I recruited to test it, who used it each week</span></p>
 <h2>What I decided, and why</h2>
 <ol class="why"><li><div><b>I decided it would never apply for you.</b> It does not submit applications or fill in forms. The user clicks apply on the company&rsquo;s own page, and the Chrome extension only reads a page to save the job.</div></li><li><div><b>I made the match score explain itself.</b> The scorer shows its reasoning one dimension at a time.</div></li><li><div><b>I checked the job boards against the live sites.</b> Jobs come from 11 applicant-tracking sources and 357 boards validated live.</div></li></ol>
 
@@ -92,7 +93,7 @@
 <footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>8</span></footer>
 </section>
 <section class="page right">
-<div class="pad top"><ul class="big"><li><b>~400</b><span>Weekly users</span></li><li><b>11</b><span>Applicant-tracking sources</span></li><li><b>357</b><span>Job boards validated live</span></li></ul>
+<div class="pad top"><ul class="big"><li><b>~400</b><span>Students recruited as testers, weekly use</span></li><li><b>11</b><span>Applicant-tracking sources</span></li><li><b>357</b><span>Job boards validated live</span></li></ul>
 
 <p class="src">Site: <a href="https://autoappli.com" target="_blank" rel="noopener noreferrer">autoappli.com</a></p>
 </div>
@@ -102,8 +103,8 @@
 <div class="pad">
 <p class="meta"><span>Product I ran, Mar to Aug 2026</span><span>Node, Supabase, Claude API</span></p>
 <h1>SyllabusAI</h1>
-<p class="stand">A syllabus is full of deadlines that rarely make it into a calendar. I built SyllabusAI to turn one into dated calendar events, and ran it as a free tool from March to August 2026.</p>
-<p class="result"><b>1,055</b><span>automated tests</span></p>
+<p class="stand">A syllabus is full of deadlines that rarely make it into a calendar. I built SyllabusAI to turn one into dated calendar events, and ran it as a free tool from March to August 2026. About 300 people used it before I closed the project.</p>
+<p class="result"><b>300</b><span>people used it before I closed the project in August 2026</span></p>
 <h2>What I decided, and why</h2>
 <ol class="why"><li><div><b>I put every AI call through one wrapper.</b> Six study features use the Claude API, and the wrapper records usage for each request.</div></li><li><div><b>I capped what one user could cost.</b> Each user has a ceiling on AI spend.</div></li><li><div><b>I tested the database contract.</b> One of the 1,055 automated tests fails if the schema drifts from what the code expects.</div></li><li><div><b>I exported to the calendars students already use.</b> Google Calendar, Apple Calendar, Outlook and .ics files.</div></li></ol>
 
@@ -111,7 +112,7 @@
 <footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>10</span></footer>
 </section>
 <section class="page right">
-<div class="pad top"><ul class="big"><li><b>1,055</b><span>Automated tests</span></li><li><b>6</b><span>AI features on the Claude API</span></li><li><b>March to August 2026</b><span>Ran</span></li></ul>
+<div class="pad top"><ul class="big"><li><b>300</b><span>People who used it</span></li><li><b>1,055</b><span>Automated tests</span></li><li><b>6</b><span>AI features on the Claude API</span></li><li><b>March to August 2026</b><span>Ran</span></li></ul>
 
 <p class="src">Site: <a href="https://syllabusai.net" target="_blank" rel="noopener noreferrer">syllabusai.net</a></p>
 </div>

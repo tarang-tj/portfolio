@@ -23,11 +23,11 @@ export const spreads = {
   treasurer: {
     ask: 'UW Bothell&rsquo;s Club Council allocates more than $200,000 a year across 95+ student organizations. As Treasurer I review each club&rsquo;s purchase request before it goes to the board for a vote.',
     decisions: [
-      ['I check every line against its source document.', 'Each request is compared with its vendor quote, invoice or shopping cart for price, discount, tax and fee errors. Across about 60 requests, my corrections cover nearly 20% of the funds allocated so far this year.'],
+      ['I check every line against its source document.', 'Each request is compared with its vendor quote, invoice or shopping cart for price, discount, tax and fee errors. Across about 60 requests, my corrections cover nearly 20% of the funds allocated so far this year and have saved more than $3,000.'],
       ['I present the requests to the board myself.', 'In October 2026 I presented seven requests totalling $6,711. The board approved all seven, two of them at amounts I had corrected.'],
       ['I built the check into the template.', 'The club budget template now carries an Excel check block that flags cap, total and lead-time problems, and a Python validator runs on each submission.'],
     ],
-    figures: [['purchase requests reviewed so far this year', 'about 60'], ['requests approved by the board in October 2026, $6,711 in total', '7 of 7'], ['allocated a year across 95+ organizations', '$200K+']],
+    figures: [['saved by my corrections so far this year', '$3,000+'], ['purchase requests reviewed so far this year', 'about 60'], ['requests approved by the board in October 2026, $6,711 in total', '7 of 7'], ['allocated a year across 95+ organizations', '$200K+']],
   },
   // Source: where-the-plan-went README (findings, How it works, The gates, enterprise tools).
   'plan-went': {
@@ -130,7 +130,8 @@ export const spreads = {
     ],
     result: ['0.2114', 'is the market&rsquo;s error score on the contested markets, against 0.3047 for my model. Lower is better, so I did not trade.'],
   },
-  // Source: content.mjs case "coca-cola". The picture is an illustration; the case note says so.
+  // Source: content.mjs case "coca-cola", plus TJ on 2026-11-26 for how the request runs now and
+  // where the tool is. The picture is an illustration; the case note says so.
   'coca-cola': {
     ask: 'A recurring analytical request took a four-person team about three days to pull by hand. I interviewed 10 of the people who relied on it, then built an internal tool to replace the manual pull.',
     decisions: [
@@ -138,13 +139,15 @@ export const spreads = {
       ['I made the tool stop when two systems disagree.', 'More than 50 reconciliation checks run across Excel, Power BI and Python. On a mismatch the run halts and reports it. The checks caught nine.'],
       ['I chased a discrepancy that kept recurring.', 'It traced to the order in which figures were rounded. I wrote the calculation standard the team adopted.'],
     ],
+    result: ['4 people, 3 days', 'is what the request used to take. People now run it themselves, with no manual pull unless the request is a special one.'],
+    limit: ['Where it is now', 'About 50 people use it directly. The team still uses it, and it is being scaled to cover all 200 markets.'],
   },
   // Source: content.mjs case "quadcore".
   quadcore: {
     ask: 'Quadcore runs a fintech payments platform, and I was its Operations Improvement Analyst from October 2025 to May 2026. I started by mapping the platform with the people who operate it.',
     decisions: [
       ['I traced the tickets to their source.', 'About 70% of support tickets came from a single crash path.'],
-      ['I took the fixes to the product lead.', 'They were accepted. Tickets fell from about 100 to 40, and resolution time went from 2 to 4 days to 24 hours.'],
+      ['I took the fixes to the product lead.', 'There were two, two-factor authentication and the bank connection. The product lead accepted them and built them. Tickets fell from about 100 to 40, and resolution time went from 2 to 4 days to 24 hours.'],
       ['I replaced a manual weekly reporting cycle.', 'It became automated SQL and Power BI feeds behind four Tableau dashboards.'],
     ],
   },
@@ -172,23 +175,25 @@ export const spreads = {
   },
   // Source: resume claims ledger (facts.md rows on AutoAppli) and the AutoAppli hub's honest-scope note.
   autoappli: {
-    ask: 'A job search is a pipeline, and most students cannot see where theirs is leaking. I built AutoAppli to find roles, tailor a resume and track every application on a board. About 400 student testers used it each week.',
+    ask: 'A job search is a pipeline, and most students cannot see where theirs is leaking. I built AutoAppli to find roles, tailor a resume and track every application on a board. I recruited about 400 students to test it, and they used it each week.',
     decisions: [
       ['I decided it would never apply for you.', 'It does not submit applications or fill in forms. The user clicks apply on the company&rsquo;s own page, and the Chrome extension only reads a page to save the job.'],
       ['I made the match score explain itself.', 'The scorer shows its reasoning one dimension at a time.'],
       ['I checked the job boards against the live sites.', 'Jobs come from 11 applicant-tracking sources and 357 boards validated live.'],
     ],
-    figures: [['Weekly users', '~400'], ['Applicant-tracking sources', '11'], ['Job boards validated live', '357']],
+    result: ['~400', 'students I recruited to test it, who used it each week'],
+    figures: [['Students recruited as testers, weekly use', '~400'], ['Applicant-tracking sources', '11'], ['Job boards validated live', '357']],
   },
   // Source: resume claims ledger (facts.md rows on SyllabusAI) and the SyllabusAI hub (stack).
   syllabusai: {
-    ask: 'A syllabus is full of deadlines that rarely make it into a calendar. I built SyllabusAI to turn one into dated calendar events, and ran it as a free tool from March to August 2026.',
+    ask: 'A syllabus is full of deadlines that rarely make it into a calendar. I built SyllabusAI to turn one into dated calendar events, and ran it as a free tool from March to August 2026. About 300 people used it before I closed the project.',
     decisions: [
       ['I put every AI call through one wrapper.', 'Six study features use the Claude API, and the wrapper records usage for each request.'],
       ['I capped what one user could cost.', 'Each user has a ceiling on AI spend.'],
       ['I tested the database contract.', 'One of the 1,055 automated tests fails if the schema drifts from what the code expects.'],
       ['I exported to the calendars students already use.', 'Google Calendar, Apple Calendar, Outlook and .ics files.'],
     ],
-    figures: [['Automated tests', '1,055'], ['AI features on the Claude API', '6'], ['Ran', 'March to August 2026']],
+    result: ['300', 'people used it before I closed the project in August 2026'],
+    figures: [['People who used it', '300'], ['Automated tests', '1,055'], ['AI features on the Claude API', '6'], ['Ran', 'March to August 2026']],
   },
 };

@@ -92,6 +92,7 @@ function book(lane) {
 <p class="meta"><span>Contents</span><span>${lane.name}</span></p>
 <h1>${picked.length} projects, two pages each</h1>
 <p class="stand">The left page is why I did the work and what I decided along the way. The right page is the evidence: a picture of the work where I am allowed to show it, the figures, and where to check them.</p>
+<p class="note built">I led the independent projects in this book and used AI coding tools to support the build.</p>
 <ol class="toc">${picked.map(([p], i) => `<li><div><b>${p.title}</b><span>${p.org}</span></div><i>${4 + i * 2}</i></li>`).join('')}</ol>
 </div>`);
   const pages = picked.flatMap(([p, s], i) => [leftPage(p, s, 4 + i * 2), rightPage(p, s, 5 + i * 2, lane)]);

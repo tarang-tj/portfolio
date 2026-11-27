@@ -29,6 +29,7 @@
 <p class="meta"><span>Contents</span><span>Data</span></p>
 <h1>5 projects, two pages each</h1>
 <p class="stand">The left page is why I did the work and what I decided along the way. The right page is the evidence: a picture of the work where I am allowed to show it, the figures, and where to check them.</p>
+<p class="note built">I led the independent projects in this book and used AI coding tools to support the build.</p>
 <ol class="toc"><li><div><b>Replacing a manual data pull</b><span>The Coca-Cola Company, summer 2026</span></div><i>4</i></li><li><div><b>Cutting support tickets</b><span>Quadcore Innovations, 2025 to 2026</span></div><i>6</i></li><li><div><b>Defense Finance Model on Databricks</b><span>Independent research, 2026</span></div><i>8</i></li><li><div><b>Who really gets aerospace contract dollars</b><span>Independent research, 2026</span></div><i>10</i></li><li><div><b>Forecasting weather prediction markets</b><span>Independent research, 2026</span></div><i>12</i></li></ol>
 </div>
 <footer class="pf"><span>Data project book</span><span>3</span></footer>
@@ -38,10 +39,10 @@
 <p class="meta"><span>AI MarTech Intern, Ignite Program, The Coca-Cola Company, summer 2026</span><span>Azure OpenAI, Python, Power BI, Excel</span></p>
 <h1>Replacing a manual data pull</h1>
 <p class="stand">A recurring analytical request took a four-person team about three days to pull by hand. I interviewed 10 of the people who relied on it, then built an internal tool to replace the manual pull.</p>
-<p class="result"><b>~50</b><span>people used the tool I built</span></p>
+<p class="result"><b>4 people, 3 days</b><span>is what the request used to take. People now run it themselves, with no manual pull unless the request is a special one.</span></p>
 <h2>What I decided, and why</h2>
 <ol class="why"><li><div><b>I kept the model away from the arithmetic.</b> Azure OpenAI plans the query. Plain Python computes every figure over a 25 to 30 million row backend, and the model&rsquo;s output is schema validated first.</div></li><li><div><b>I made the tool stop when two systems disagree.</b> More than 50 reconciliation checks run across Excel, Power BI and Python. On a mismatch the run halts and reports it. The checks caught nine.</div></li><li><div><b>I chased a discrepancy that kept recurring.</b> It traced to the order in which figures were rounded. I wrote the calculation standard the team adopted.</div></li></ol>
-
+<h2>Where it is now</h2><p class="limit">About 50 people use it directly. The team still uses it, and it is being scaled to cover all 200 markets.</p>
 </div>
 <footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>4</span></footer>
 </section>
@@ -67,7 +68,7 @@
 <p class="stand">Quadcore runs a fintech payments platform, and I was its Operations Improvement Analyst from October 2025 to May 2026. I started by mapping the platform with the people who operate it.</p>
 <p class="result"><b>100 to 40</b><span>support tickets after the fixes I proposed</span></p>
 <h2>What I decided, and why</h2>
-<ol class="why"><li><div><b>I traced the tickets to their source.</b> About 70% of support tickets came from a single crash path.</div></li><li><div><b>I took the fixes to the product lead.</b> They were accepted. Tickets fell from about 100 to 40, and resolution time went from 2 to 4 days to 24 hours.</div></li><li><div><b>I replaced a manual weekly reporting cycle.</b> It became automated SQL and Power BI feeds behind four Tableau dashboards.</div></li></ol>
+<ol class="why"><li><div><b>I traced the tickets to their source.</b> About 70% of support tickets came from a single crash path.</div></li><li><div><b>I took the fixes to the product lead.</b> There were two, two-factor authentication and the bank connection. The product lead accepted them and built them. Tickets fell from about 100 to 40, and resolution time went from 2 to 4 days to 24 hours.</div></li><li><div><b>I replaced a manual weekly reporting cycle.</b> It became automated SQL and Power BI feeds behind four Tableau dashboards.</div></li></ol>
 
 </div>
 <footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>6</span></footer>
