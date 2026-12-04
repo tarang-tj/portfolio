@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TJ Jammalamadaka | Data project book</title>
-<meta name="description" content="Data project book: 5 projects, each with what I decided, why, and the proof.">
+<meta name="description" content="Data project book: 7 projects, each with what I decided, why, and the proof.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap">
 <link rel="stylesheet" href="book.css">
 </head>
-<body style="--hue:var(--blue)" data-pages="13">
+<body style="--hue:var(--blue)" data-pages="17">
 <section class="page cover">
 <div class="pad">
 <p class="meta"><span>Project book</span><span>Data</span></p>
@@ -27,10 +27,10 @@
 <section class="page contents">
 <div class="pad">
 <p class="meta"><span>Contents</span><span>Data</span></p>
-<h1>5 projects, two pages each</h1>
+<h1>7 projects, two pages each</h1>
 <p class="stand">The left page is why I did the work and what I decided along the way. The right page is the evidence: a picture of the work where I am allowed to show it, the figures, and where to check them.</p>
 <p class="note built">I led the independent projects in this book and used AI coding tools to support the build.</p>
-<ol class="toc"><li><div><b>Replacing a manual data pull</b><span>The Coca-Cola Company, summer 2026</span></div><i>4</i></li><li><div><b>Cutting support tickets</b><span>Quadcore Innovations, 2025 to 2026</span></div><i>6</i></li><li><div><b>Defense Finance Model on Databricks</b><span>Independent research, 2026</span></div><i>8</i></li><li><div><b>Who really gets aerospace contract dollars</b><span>Independent research, 2026</span></div><i>10</i></li><li><div><b>Forecasting weather prediction markets</b><span>Independent research, 2026</span></div><i>12</i></li></ol>
+<ol class="toc"><li><div><b>Replacing a manual data pull</b><span>The Coca-Cola Company, summer 2026</span></div><i>4</i></li><li><div><b>Cutting support tickets</b><span>Quadcore Innovations, 2025 to 2026</span></div><i>6</i></li><li><div><b>Defense Finance Model on Databricks</b><span>Independent research, 2026</span></div><i>8</i></li><li><div><b>Who really gets aerospace contract dollars</b><span>Independent research, 2026</span></div><i>10</i></li><li><div><b>Forecasting weather prediction markets</b><span>Independent research, 2026</span></div><i>12</i></li><li><div><b>A factory floor rebuilt from its own logs</b><span>Independent build, 2026</span></div><i>14</i></li><li><div><b>Stress-testing a satellite constellation</b><span>Open source, 2026</span></div><i>16</i></li></ol>
 </div>
 <footer class="pf"><span>Data project book</span><span>3</span></footer>
 </section>
@@ -136,6 +136,44 @@
 <p class="src">Full write-up: <a href="https://github.com/tarang-tj/kalshi-weather-engine-report" target="_blank" rel="noopener noreferrer">github.com/tarang-tj/kalshi-weather-engine-report</a></p>
 </div>
 <footer class="pf"><span>Data project book</span><span>13</span></footer>
+</section>
+<section class="page left">
+<div class="pad">
+<p class="meta"><span>Independent build, 2026</span><span>Python, Discrete-event simulation, three.js</span></p>
+<h1>A factory floor rebuilt from its own logs</h1>
+<p class="stand">I wanted a model that builds itself from a production line&rsquo;s own event logs, so a planner can try a change before the real floor does. I built one and ran it on a synthetic week of 160 jobs.</p>
+<p class="result"><b>100% to 69%</b><span>on-time delivery when the same week of 160 jobs runs in lots of 10, median of 30 runs. Lead time goes from 2.4 to 21.8 hours.</span></p>
+<h2>What I decided, and why</h2>
+<ol class="why"><li><div><b>I replayed the logged week before trusting any what-if.</b> Over 30 seeded runs its lead time is off from the logs by a median of 7.9%, and it is low in 24 of the 30, so the error is a bias, not noise.</div></li><li><div><b>I made the twin say where every number came from.</b> Each value is tagged as measured from the logs, worked out from them, or set by the user. For the week that is 9, 3 and 6.</div></li><li><div><b>I made the synthetic logs with code that shares nothing with the simulator.</b> Otherwise the replay would only check the simulator against itself. A smaller case, 20 jobs through 3 stations, matches a hand calculation: mean lead time 57.5 minutes, 11 of 20 on time.</div></li><li><div><b>I gave every figure a range.</b> Each what-if runs 30 times with different random stops, and the page shows the median with the 10th to 90th percentile.</div></li></ol>
+<h2>What it cannot show</h2><p class="limit">Whether it fits a real plant. The generator and the twin make the same assumptions (first come, first served, one machine a station, always open), so the synthetic results test the arithmetic, not the fit.</p>
+</div>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>14</span></footer>
+</section>
+<section class="page right">
+<figure class="bleed"><img src="img/factory-floor.jpg" alt="The 3D floor of the synthetic week: WELD named as the bottleneck at 84% of its open time, with every stored what-if listed beside it"><figcaption>The logged week replayed, tarangj.com/factory-twin-demo</figcaption></figure><div class="pad"><div class="pair"><figure class="inset"><img src="img/factory-lots.jpg" alt="The same week in lots of 10 units: 68.8% finished on time"><figcaption>The same week in lots of 10</figcaption></figure><table class="figs"><tbody><tr><th scope="row">Jobs in the synthetic week</th><td>160</td></tr><tr><th scope="row">Replay error on lead time (median of 30 runs)</th><td>7.9%</td></tr><tr><th scope="row">Lead time in lots of 10, from 2.4&nbsp;h as logged</th><td>21.8&nbsp;h</td></tr><tr><th scope="row">Welder busy with a second welder, from 84%</th><td>56%</td></tr></tbody></table></div>
+
+<p class="src">Walk the floor: <a href="https://tarangj.com/factory-twin-demo/" target="_blank" rel="noopener noreferrer">tarangj.com/factory-twin-demo</a></p>
+</div>
+<footer class="pf"><span>Data project book</span><span>15</span></footer>
+</section>
+<section class="page left">
+<div class="pad">
+<p class="meta"><span>Open source, 2026</span><span>Python, SGP4, Monte Carlo, three.js</span></p>
+<h1>Stress-testing a satellite constellation</h1>
+<p class="stand">I wanted to see how much a satellite constellation&rsquo;s coverage suffers when satellites fail or a launch slips, as a range, not one number. I built an open-source simulator and ran it on 24 example satellites in 4 planes over the Pacific Northwest.</p>
+<p class="result"><b>200 to 308 min</b><span>the longest a point in the region goes without a satellite overhead, once one of the 4 planes launches late.</span></p>
+<h2>What I decided, and why</h2>
+<ol class="why"><li><div><b>I made every answer a range across seeded runs.</b> Each case runs 30 times, and every number traces back to the scenario file and the seed.</div></li><li><div><b>I wrote each failure rule down.</b> A failure case kills its share of satellites for the year, never fewer than one, so 1 and 5 percent are the same study and the report says so.</div></li><li><div><b>I read a tie as a finding, not a bug.</b> A plane 30 days late raises the longest gap about as much as one 180 days late, because one day without the plane is as bad as several. The length of the delay shows in coverage: 1.9% worse at 30 days, 11.3% at 180.</div></li><li><div><b>I refused a combination that would have overcounted.</b> A year is simulated as 13 sampled days. A 12-hour station outage would land on one and count 28 times too heavily, so the loader refuses it and the outage runs on its own day.</div></li></ol>
+<h2>What it cannot show</h2><p class="limit">It is not a flight-safety tool and is not checked against a flown constellation; coverage is checked against hand calculations and slower independent code.</p>
+</div>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>16</span></footer>
+</section>
+<section class="page right">
+<figure class="bleed"><img src="img/simcore-globe.jpg" alt="The globe with the example constellation over the Pacific Northwest, the longest gap of 3 h 20 min, and every stored case listed by its longest gap"><figcaption>A day of the example with the Bothell station out for 12 hours, tarangj.com/simcore</figcaption></figure><div class="pad"><table class="figs"><tbody><tr><th scope="row">Satellites in the example (Walker 24/4/1 at 550 km)</th><td>24</td></tr><tr><th scope="row">Seeded runs per case</th><td>30</td></tr><tr><th scope="row">Region in view: as designed, a plane 180 days late</th><td>26.2%, 23.2%</td></tr><tr><th scope="row">Longest wait at the Bothell station: as designed, a plane late</th><td>9 min, 175 min</td></tr></tbody></table>
+
+<p class="src">See the globe: <a href="https://tarangj.com/simcore/" target="_blank" rel="noopener noreferrer">tarangj.com/simcore</a><br>Code: <a href="https://github.com/tarang-tj/simcore" target="_blank" rel="noopener noreferrer">github.com/tarang-tj/simcore</a></p>
+</div>
+<footer class="pf"><span>Data project book</span><span>17</span></footer>
 </section>
 <script>addEventListener('load', async () => { await document.fonts.ready; const bad = [];
 if (![...document.fonts].some((f) => f.family.includes('Schibsted') && f.status === 'loaded')) bad.push('font');

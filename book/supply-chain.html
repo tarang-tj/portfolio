@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TJ Jammalamadaka | Supply chain project book</title>
-<meta name="description" content="Supply chain project book: 5 projects, each with what I decided, why, and the proof.">
+<meta name="description" content="Supply chain project book: 7 projects, each with what I decided, why, and the proof.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap">
 <link rel="stylesheet" href="book.css">
 </head>
-<body style="--hue:var(--gold)" data-pages="13">
+<body style="--hue:var(--gold)" data-pages="17">
 <section class="page cover">
 <div class="pad">
 <p class="meta"><span>Project book</span><span>Supply chain</span></p>
@@ -27,10 +27,10 @@
 <section class="page contents">
 <div class="pad">
 <p class="meta"><span>Contents</span><span>Supply chain</span></p>
-<h1>5 projects, two pages each</h1>
+<h1>7 projects, two pages each</h1>
 <p class="stand">The left page is why I did the work and what I decided along the way. The right page is the evidence: a picture of the work where I am allowed to show it, the figures, and where to check them.</p>
 <p class="note built">I led the independent projects in this book and used AI coding tools to support the build.</p>
-<ol class="toc"><li><div><b>Who really gets aerospace contract dollars</b><span>Independent research, 2026</span></div><i>4</i></li><li><div><b>Three-way match audit of a real ERP log</b><span>Independent research, 2026</span></div><i>6</i></li><li><div><b>Testing the bullwhip effect</b><span>Independent research, 2026</span></div><i>8</i></li><li><div><b>Seeing Boeing&rsquo;s production rate from the sky</b><span>Independent build, 2026</span></div><i>10</i></li><li><div><b>Satellites as a supply chain</b><span>Independent build, 2026</span></div><i>12</i></li></ol>
+<ol class="toc"><li><div><b>Who really gets aerospace contract dollars</b><span>Independent research, 2026</span></div><i>4</i></li><li><div><b>A factory floor rebuilt from its own logs</b><span>Independent build, 2026</span></div><i>6</i></li><li><div><b>Three-way match audit of a real ERP log</b><span>Independent research, 2026</span></div><i>8</i></li><li><div><b>Testing the bullwhip effect</b><span>Independent research, 2026</span></div><i>10</i></li><li><div><b>Seeing Boeing&rsquo;s production rate from the sky</b><span>Independent build, 2026</span></div><i>12</i></li><li><div><b>Satellites as a supply chain</b><span>Independent build, 2026</span></div><i>14</i></li><li><div><b>Stress-testing a satellite constellation</b><span>Open source, 2026</span></div><i>16</i></li></ol>
 </div>
 <footer class="pf"><span>Supply chain project book</span><span>3</span></footer>
 </section>
@@ -55,6 +55,25 @@
 </section>
 <section class="page left">
 <div class="pad">
+<p class="meta"><span>Independent build, 2026</span><span>Python, Discrete-event simulation, three.js</span></p>
+<h1>A factory floor rebuilt from its own logs</h1>
+<p class="stand">I wanted a model that builds itself from a production line&rsquo;s own event logs, so a planner can try a change before the real floor does. I built one and ran it on a synthetic week of 160 jobs.</p>
+<p class="result"><b>100% to 69%</b><span>on-time delivery when the same week of 160 jobs runs in lots of 10, median of 30 runs. Lead time goes from 2.4 to 21.8 hours.</span></p>
+<h2>What I decided, and why</h2>
+<ol class="why"><li><div><b>I replayed the logged week before trusting any what-if.</b> Over 30 seeded runs its lead time is off from the logs by a median of 7.9%, and it is low in 24 of the 30, so the error is a bias, not noise.</div></li><li><div><b>I made the twin say where every number came from.</b> Each value is tagged as measured from the logs, worked out from them, or set by the user. For the week that is 9, 3 and 6.</div></li><li><div><b>I made the synthetic logs with code that shares nothing with the simulator.</b> Otherwise the replay would only check the simulator against itself. A smaller case, 20 jobs through 3 stations, matches a hand calculation: mean lead time 57.5 minutes, 11 of 20 on time.</div></li><li><div><b>I gave every figure a range.</b> Each what-if runs 30 times with different random stops, and the page shows the median with the 10th to 90th percentile.</div></li></ol>
+<h2>What it cannot show</h2><p class="limit">Whether it fits a real plant. The generator and the twin make the same assumptions (first come, first served, one machine a station, always open), so the synthetic results test the arithmetic, not the fit.</p>
+</div>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>6</span></footer>
+</section>
+<section class="page right">
+<figure class="bleed"><img src="img/factory-floor.jpg" alt="The 3D floor of the synthetic week: WELD named as the bottleneck at 84% of its open time, with every stored what-if listed beside it"><figcaption>The logged week replayed, tarangj.com/factory-twin-demo</figcaption></figure><div class="pad"><div class="pair"><figure class="inset"><img src="img/factory-lots.jpg" alt="The same week in lots of 10 units: 68.8% finished on time"><figcaption>The same week in lots of 10</figcaption></figure><table class="figs"><tbody><tr><th scope="row">Jobs in the synthetic week</th><td>160</td></tr><tr><th scope="row">Replay error on lead time (median of 30 runs)</th><td>7.9%</td></tr><tr><th scope="row">Lead time in lots of 10, from 2.4&nbsp;h as logged</th><td>21.8&nbsp;h</td></tr><tr><th scope="row">Welder busy with a second welder, from 84%</th><td>56%</td></tr></tbody></table></div>
+
+<p class="src">Walk the floor: <a href="https://tarangj.com/factory-twin-demo/" target="_blank" rel="noopener noreferrer">tarangj.com/factory-twin-demo</a></p>
+</div>
+<footer class="pf"><span>Supply chain project book</span><span>7</span></footer>
+</section>
+<section class="page left">
+<div class="pad">
 <p class="meta"><span>Independent research, 2026</span><span>Python, pandas, Process mining, Audit controls</span></p>
 <h1>Three-way match audit of a real ERP log</h1>
 <p class="stand">Before a supplier gets paid, the purchase order, the goods receipt and the invoice should agree. I wanted to see how often that held in a real company, so I audited a public log of one multinational&rsquo;s 2018 purchasing: 251,734 purchase-order items and 1,595,923 events.</p>
@@ -63,14 +82,14 @@
 <ol class="why"><li><div><b>I matched on counts and dates and left the amounts alone.</b> The dataset&rsquo;s description says event values add up to the item&rsquo;s worth. They do not. Of 9,644 items with two or more invoices, only 6 have invoice values that sum to the item value.</div></li><li><div><b>I checked the file against the publisher&rsquo;s own figures.</b> The original host was down, so the log came from a mirror, and a mirror can be altered. A script compares the parsed log with every figure the publisher states.</div></li><li><div><b>I reported the control that worked.</b> Where the system requires the goods receipt first, 0 of 15,182 items were invoiced before it. That row sits in the results next to the failures.</div></li><li><div><b>I planted bugs to test my own tests.</b> Nine deliberate mistakes, such as ignoring a reversed goods receipt, each have to turn the test suite red.</div></li></ol>
 <h2>What the log cannot show</h2><p class="limit">Values were anonymized by scaling, so I report counts and shares, never euros. The source does not name the ERP product, and I do not claim one.</p>
 </div>
-<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>6</span></footer>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>8</span></footer>
 </section>
 <section class="page right">
 <figure class="bleed"><img src="img/p2p-audit.jpg" alt="The live audit page: 5,000 real purchase-order items, 13 checks, 390 fail at least one"><figcaption>The audit running in a browser, tarangj.com/p2p-match-audit</figcaption></figure><div class="pad"><table class="figs"><tbody><tr><th scope="row">PO items audited</th><td>251,734</td></tr><tr><th scope="row">Order raised after the invoice</th><td>3,693 (1.47%)</td></tr><tr><th scope="row">Same person recorded and cleared an invoice</th><td>2,526 items, 15 people</td></tr><tr><th scope="row">Items that fail at least one check</th><td>7.21%</td></tr></tbody></table>
 
 <p class="src">Run the audit: <a href="https://tarangj.com/p2p-match-audit/" target="_blank" rel="noopener noreferrer">tarangj.com/p2p-match-audit</a><br>Code: <a href="https://github.com/tarang-tj/p2p-match-audit" target="_blank" rel="noopener noreferrer">github.com/tarang-tj/p2p-match-audit</a></p>
 </div>
-<footer class="pf"><span>Supply chain project book</span><span>7</span></footer>
+<footer class="pf"><span>Supply chain project book</span><span>9</span></footer>
 </section>
 <section class="page left">
 <div class="pad">
@@ -82,14 +101,14 @@
 <ol class="why"><li><div><b>I wrote down every place I departed from the paper.</b> The paper used 74 industries and I have 44, because FRED lacks several retail inventory series and I dropped aggregates that overlap.</div></li><li><div><b>I made the profit margin a setting.</b> The paper used monthly Census margins and I did not have that table. Every result is run at 0, 15, 30 and 45% margin, so a reader can see how much the choice matters.</div></li><li><div><b>I added a bootstrap interval to the paper&rsquo;s test.</b> Monthly growth rates are correlated from one month to the next, and a test that treats them as independent overstates its precision.</div></li><li><div><b>I left broken cells broken.</b> For clothing stores in April 2020, two of the margin settings make imputed production negative, which cannot be logged. Those cells are recorded as undefined.</div></li></ol>
 
 </div>
-<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>8</span></footer>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>10</span></footer>
 </section>
 <section class="page right">
 <figure class="bleed"><img src="img/bullwhip-split.png" alt="Chart: industries that amplify demand with seasonality kept and with it removed"><figcaption>The same industries with seasonality kept and removed</figcaption></figure><div class="pad"><table class="figs"><tbody><tr><th scope="row">Industries tested</th><td>44</td></tr><tr><th scope="row">Wholesale: ways of measuring where most industries amplify</th><td>87 of 96</td></tr><tr><th scope="row">Retail: ways of measuring where most industries amplify</th><td>0 of 96</td></tr><tr><th scope="row">Retail results that look like amplifying only after seasonality is removed</th><td>82%</td></tr></tbody></table>
 
 <p class="src">Memo and charts: <a href="https://tarangj.com/bullwhip-audit/" target="_blank" rel="noopener noreferrer">tarangj.com/bullwhip-audit</a><br>Code: <a href="https://github.com/tarang-tj/bullwhip-audit" target="_blank" rel="noopener noreferrer">github.com/tarang-tj/bullwhip-audit</a></p>
 </div>
-<footer class="pf"><span>Supply chain project book</span><span>9</span></footer>
+<footer class="pf"><span>Supply chain project book</span><span>11</span></footer>
 </section>
 <section class="page left">
 <div class="pad">
@@ -101,14 +120,14 @@
 <ol class="why"><li><div><b>I wrote down what counts as a first flight before counting.</b> It is the first airborne leg, under a Boeing callsign, of an airframe never seen before, out of Renton or Paine Field, after a 30-day warm-up.</div></li><li><div><b>I named the gaps.</b> 647 days were scanned and 28 are missing. The missing days are listed on the page.</div></li><li><div><b>I kept unknowns out of the comparison.</b> 62 first flights out of Paine Field have no known type yet. They are shown on their own line.</div></li><li><div><b>I compared over 20 months, not month by month.</b> A jet flies weeks before it is handed over, and a receiver can miss a flight, so the two counts should track over a year and will not match in any one month.</div></li></ol>
 <h2>What I got wrong first</h2><p class="limit">My first count treated any jet a database listed as Boeing-owned as a test aircraft. That removed delivered Southwest, United and American 737s, because databases keep the manufacturer as owner long after delivery. A second count, written from scratch without the pipeline&rsquo;s code, disagreed by 57 airframes. A jet is now classified by the callsign it flies under.</p>
 </div>
-<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>10</span></footer>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>12</span></footer>
 </section>
 <section class="page right">
 <figure class="bleed"><img src="img/first-flight-explore.jpg" alt="A new Boeing jet over Paine Field in the 3D view, with its first-flight record"><figcaption>One jet&rsquo;s first-flight record in the 3D view, tarangj.com/first-flight</figcaption></figure><div class="pad"><div class="pair"><figure class="inset"><img src="img/first-flight-ledger.jpg" alt="The ledger: first flights seen against Boeing reported deliveries for the 737, 767 and 777"><figcaption>The ledger</figcaption></figure><table class="figs"><tbody><tr><th scope="row">737 first flights seen, of deliveries reported</th><td>624 of 774 (81%)</td></tr><tr><th scope="row">767</th><td>36 of 56</td></tr><tr><th scope="row">777</th><td>34 of 54</td></tr><tr><th scope="row">Days of history scanned</th><td>647</td></tr></tbody></table></div>
 
 <p class="src">Explore it: <a href="https://tarangj.com/first-flight/" target="_blank" rel="noopener noreferrer">tarangj.com/first-flight</a><br>Code: <a href="https://github.com/tarang-tj/first-flight" target="_blank" rel="noopener noreferrer">github.com/tarang-tj/first-flight</a></p>
 </div>
-<footer class="pf"><span>Supply chain project book</span><span>11</span></footer>
+<footer class="pf"><span>Supply chain project book</span><span>13</span></footer>
 </section>
 <section class="page left">
 <div class="pad">
@@ -120,14 +139,33 @@
 <ol class="why"><li><div><b>I let the data define the shells.</b> An operating shell is any altitude band that holds at least 3% of a fleet. The altitudes are not typed in.</div></li><li><div><b>I defined each stage by a rule.</b> A satellite outside every shell counts as raising if it launched in the last 180 days, and as descending otherwise.</div></li><li><div><b>I used Little&rsquo;s Law for time to raise.</b> It is the factory rule that time in a stage equals work in progress divided by throughput. Satellites raising divided by launches a day over 90 days gives about 20 days for Starlink. Amazon Leo had no launches in that window, so the page says the figure is undefined.</div></li><li><div><b>I wrote down what the page does not know.</b> It says "last Amazon Leo launch in the catalog" and does not claim launches are paused. Public data does not say which building made which satellite.</div></li></ol>
 <h2>What it does not model</h2><p class="limit">Brightness. "Visible" means above 10 degrees, sunlit, with the sun at least 6 degrees below the horizon at campus.</p>
 </div>
-<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>12</span></footer>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>14</span></footer>
 </section>
 <section class="page right">
 <figure class="bleed"><img src="img/overhead-orbit.jpg" alt="Every active satellite around the Earth, colored by type"><figcaption>Every active satellite, tarangj.com/overhead</figcaption></figure><div class="pad"><div class="pair"><figure class="inset"><img src="img/overhead-line.jpg" alt="The Line: Amazon Leo and Starlink stage counts from launched to decayed"><figcaption>Each constellation as a production line</figcaption></figure><table class="figs"><tbody><tr><th scope="row">Active satellites (Nov 8, 2026 run)</th><td>16,896</td></tr><tr><th scope="row">Amazon Leo payloads launched (Nov 7, 2026)</th><td>398</td></tr><tr><th scope="row">Starlink payloads launched (Nov 7, 2026)</th><td>13,024</td></tr></tbody></table></div>
 
 <p class="src">Look up: <a href="https://tarangj.com/overhead/" target="_blank" rel="noopener noreferrer">tarangj.com/overhead</a><br>Code: <a href="https://github.com/tarang-tj/overhead" target="_blank" rel="noopener noreferrer">github.com/tarang-tj/overhead</a></p>
 </div>
-<footer class="pf"><span>Supply chain project book</span><span>13</span></footer>
+<footer class="pf"><span>Supply chain project book</span><span>15</span></footer>
+</section>
+<section class="page left">
+<div class="pad">
+<p class="meta"><span>Open source, 2026</span><span>Python, SGP4, Monte Carlo, three.js</span></p>
+<h1>Stress-testing a satellite constellation</h1>
+<p class="stand">I wanted to see how much a satellite constellation&rsquo;s coverage suffers when satellites fail or a launch slips, as a range, not one number. I built an open-source simulator and ran it on 24 example satellites in 4 planes over the Pacific Northwest.</p>
+<p class="result"><b>200 to 308 min</b><span>the longest a point in the region goes without a satellite overhead, once one of the 4 planes launches late.</span></p>
+<h2>What I decided, and why</h2>
+<ol class="why"><li><div><b>I made every answer a range across seeded runs.</b> Each case runs 30 times, and every number traces back to the scenario file and the seed.</div></li><li><div><b>I wrote each failure rule down.</b> A failure case kills its share of satellites for the year, never fewer than one, so 1 and 5 percent are the same study and the report says so.</div></li><li><div><b>I read a tie as a finding, not a bug.</b> A plane 30 days late raises the longest gap about as much as one 180 days late, because one day without the plane is as bad as several. The length of the delay shows in coverage: 1.9% worse at 30 days, 11.3% at 180.</div></li><li><div><b>I refused a combination that would have overcounted.</b> A year is simulated as 13 sampled days. A 12-hour station outage would land on one and count 28 times too heavily, so the loader refuses it and the outage runs on its own day.</div></li></ol>
+<h2>What it cannot show</h2><p class="limit">It is not a flight-safety tool and is not checked against a flown constellation; coverage is checked against hand calculations and slower independent code.</p>
+</div>
+<footer class="pf"><span>Tarang (TJ) Jammalamadaka</span><span>16</span></footer>
+</section>
+<section class="page right">
+<figure class="bleed"><img src="img/simcore-globe.jpg" alt="The globe with the example constellation over the Pacific Northwest, the longest gap of 3 h 20 min, and every stored case listed by its longest gap"><figcaption>A day of the example with the Bothell station out for 12 hours, tarangj.com/simcore</figcaption></figure><div class="pad"><table class="figs"><tbody><tr><th scope="row">Satellites in the example (Walker 24/4/1 at 550 km)</th><td>24</td></tr><tr><th scope="row">Seeded runs per case</th><td>30</td></tr><tr><th scope="row">Region in view: as designed, a plane 180 days late</th><td>26.2%, 23.2%</td></tr><tr><th scope="row">Longest wait at the Bothell station: as designed, a plane late</th><td>9 min, 175 min</td></tr></tbody></table>
+
+<p class="src">See the globe: <a href="https://tarangj.com/simcore/" target="_blank" rel="noopener noreferrer">tarangj.com/simcore</a><br>Code: <a href="https://github.com/tarang-tj/simcore" target="_blank" rel="noopener noreferrer">github.com/tarang-tj/simcore</a></p>
+</div>
+<footer class="pf"><span>Supply chain project book</span><span>17</span></footer>
 </section>
 <script>addEventListener('load', async () => { await document.fonts.ready; const bad = [];
 if (![...document.fonts].some((f) => f.family.includes('Schibsted') && f.status === 'loaded')) bad.push('font');

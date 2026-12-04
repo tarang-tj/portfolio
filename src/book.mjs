@@ -5,8 +5,8 @@
 
 export const bookLanes = {
   finance: ['treasurer', 'plan-went', 'aero-spend', 'p2p'],
-  data: ['coca-cola', 'quadcore', 'plan-went', 'aero-spend', 'kalshi'],
-  'supply-chain': ['aero-spend', 'p2p', 'bullwhip', 'first-flight', 'overhead'],
+  data: ['coca-cola', 'quadcore', 'plan-went', 'aero-spend', 'kalshi', 'factory-twin', 'simcore'],
+  'supply-chain': ['aero-spend', 'factory-twin', 'p2p', 'bullwhip', 'first-flight', 'overhead', 'simcore'],
   ai: ['coca-cola', 'ragproof', 'autoappli', 'syllabusai'],
 };
 
@@ -119,6 +119,40 @@ export const spreads = {
     proof: [['overhead-orbit.jpg', 'Every active satellite around the Earth, colored by type', 'Every active satellite, tarangj.com/overhead'],
       ['overhead-line.jpg', 'The Line: Amazon Leo and Starlink stage counts from launched to decayed', 'Each constellation as a production line']],
     figures: [['Active satellites (Nov 8, 2026 run)', '16,896'], ['Amazon Leo payloads launched (Nov 7, 2026)', '398'], ['Starlink payloads launched (Nov 7, 2026)', '13,024']],
+  },
+  // Source: factory-twin README (intro, "Results on the synthetic factories", "What-if runs") and the resume
+  // claims ledger rows "Factory twin (2026-12-03)". The Levy (2014) real-log trial stays out: its licence is
+  // non-commercial and the ledger keeps it to interviews.
+  'factory-twin': {
+    ask: 'I wanted a model that builds itself from a production line&rsquo;s own event logs, so a planner can try a change before the real floor does. I built one and ran it on a synthetic week of 160 jobs.',
+    decisions: [
+      ['I replayed the logged week before trusting any what-if.', 'Over 30 seeded runs its lead time is off from the logs by a median of 7.9%, and it is low in 24 of the 30, so the error is a bias, not noise.'],
+      ['I made the twin say where every number came from.', 'Each value is tagged as measured from the logs, worked out from them, or set by the user. For the week that is 9, 3 and 6.'],
+      ['I made the synthetic logs with code that shares nothing with the simulator.', 'Otherwise the replay would only check the simulator against itself. A smaller case, 20 jobs through 3 stations, matches a hand calculation: mean lead time 57.5 minutes, 11 of 20 on time.'],
+      ['I gave every figure a range.', 'Each what-if runs 30 times with different random stops, and the page shows the median with the 10th to 90th percentile.'],
+    ],
+    result: ['100% to 69%', 'on-time delivery when the same week of 160 jobs runs in lots of 10, median of 30 runs. Lead time goes from 2.4 to 21.8 hours.'],
+    limit: ['What it cannot show', 'Whether it fits a real plant. The generator and the twin make the same assumptions (first come, first served, one machine a station, always open), so the synthetic results test the arithmetic, not the fit.'],
+    proof: [['factory-floor.jpg', 'The 3D floor of the synthetic week: WELD named as the bottleneck at 84% of its open time, with every stored what-if listed beside it', 'The logged week replayed, tarangj.com/factory-twin-demo'],
+      ['factory-lots.jpg', 'The same week in lots of 10 units: 68.8% finished on time', 'The same week in lots of 10']],
+    figures: [['Jobs in the synthetic week', '160'], ['Replay error on lead time (median of 30 runs)', '7.9%'],
+      ['Lead time in lots of 10, from 2.4&nbsp;h as logged', '21.8&nbsp;h'], ['Welder busy with a second welder, from 84%', '56%']],
+  },
+  // Source: simcore README (intro, "The risk set" table and "How to read it") and LIMITATIONS.md ("What this
+  // is not"). Off the resume by TJ's choice (2026-12-03); in these books because the site lists it in both lanes.
+  simcore: {
+    ask: 'I wanted to see how much a satellite constellation&rsquo;s coverage suffers when satellites fail or a launch slips, as a range, not one number. I built an open-source simulator and ran it on 24 example satellites in 4 planes over the Pacific Northwest.',
+    decisions: [
+      ['I made every answer a range across seeded runs.', 'Each case runs 30 times, and every number traces back to the scenario file and the seed.'],
+      ['I wrote each failure rule down.', 'A failure case kills its share of satellites for the year, never fewer than one, so 1 and 5 percent are the same study and the report says so.'],
+      ['I read a tie as a finding, not a bug.', 'A plane 30 days late raises the longest gap about as much as one 180 days late, because one day without the plane is as bad as several. The length of the delay shows in coverage: 1.9% worse at 30 days, 11.3% at 180.'],
+      ['I refused a combination that would have overcounted.', 'A year is simulated as 13 sampled days. A 12-hour station outage would land on one and count 28 times too heavily, so the loader refuses it and the outage runs on its own day.'],
+    ],
+    result: ['200 to 308 min', 'the longest a point in the region goes without a satellite overhead, once one of the 4 planes launches late.'],
+    limit: ['What it cannot show', 'It is not a flight-safety tool and is not checked against a flown constellation; coverage is checked against hand calculations and slower independent code.'],
+    proof: [['simcore-globe.jpg', 'The globe with the example constellation over the Pacific Northwest, the longest gap of 3 h 20 min, and every stored case listed by its longest gap', 'A day of the example with the Bothell station out for 12 hours, tarangj.com/simcore']],
+    figures: [['Satellites in the example (Walker 24/4/1 at 550 km)', '24'], ['Seeded runs per case', '30'],
+      ['Region in view: as designed, a plane 180 days late', '26.2%, 23.2%'], ['Longest wait at the Bothell station: as designed, a plane late', '9 min, 175 min']],
   },
   // Source: content.mjs case "kalshi".
   kalshi: {
